@@ -1,0 +1,21 @@
+<details class="doc-tree" open>
+  <summary>교부 문헌</summary>
+  <ul class="doc-tree-authors">
+    {% for author in site.data.authors %}
+      {% assign author_posts = site.categories[author.name] %}
+      {% if author_posts %}
+        {% assign author_posts = author_posts | sort: "date" %}
+        <li>
+          <span class="doc-tree-author">{{ author.name }}</span>
+          <ul class="doc-tree-posts">
+            {% for post in author_posts %}
+              <li{% if post.url == page.url %} class="current"{% endif %}>
+                <a href="{{ post.url | relative_url }}">{% if post.in_series %}{{ post.title | remove_first: author.prefix }}{% else %}소개{% endif %}</a>
+              </li>
+            {% endfor %}
+          </ul>
+        </li>
+      {% endif %}
+    {% endfor %}
+  </ul>
+</details>
