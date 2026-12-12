@@ -1,6 +1,18 @@
 ---
-layout: home
-title: 글 목록
+layout: default
 ---
 
-초대 교부들의 글을 원문에서 한국어로 옮겨 싣습니다. 번역 원칙과 출처, 라이선스는 [소개](/about/) 페이지에 있습니다.
+<div class="home">
+  <h2 class="post-list-heading">문헌</h2>
+  <ul class="post-list">
+    {% for post in site.posts %}
+      {% unless post.in_series %}
+      <li>
+        <span class="post-meta">{{ post.date | date: "%Y-%m-%d" }}</span>
+        <h3><a class="post-link" href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>
+        {{ post.excerpt }}
+      </li>
+      {% endunless %}
+    {% endfor %}
+  </ul>
+</div>
