@@ -14,6 +14,16 @@ categories: 이그나티우스
 
 **전해진 경로.** 서머나의 감독 폴리카르포스는 얼마 뒤 빌립보 교회에 편지를 보내며 이그나티우스의 편지들을 모아 함께 보냈다(폴리카르포스, 《빌립보인에게》 13장 2절). 일곱 편지가 한 묶음으로 전해지게 된 출발점이 여기에 있다고 보는 견해가 많다. 4세기에는 원문에 덧붙이고 고친 '긴 판본'이 이그나티우스의 이름을 빌린 다른 편지들과 함께 퍼졌고, 세 편만 담은 시리아어 '짧은 판본'도 전한다. 19세기에 라이트풋(J. B. Lightfoot)과 찬(Theodor Zahn)의 연구로, 지금 전하는 일곱 편지(중간 판본)가 이그나티우스의 원래 편지로 널리 받아들여졌다. 일곱 편지를 2세기 후반의 위작으로 보는 소수 견해도 있다. 이 번역은 중간 판본을 옮긴 것이다.
 
+## 일곱 편지
+
+1. [《에베소인에게》]({% post_url 2026-12-12-ignatius-ephesians %})
+2. [《마그네시아인에게》]({% post_url 2026-12-12-ignatius-magnesians %})
+3. [《트랄레스인에게》]({% post_url 2026-12-12-ignatius-trallians %})
+4. [《로마인에게》]({% post_url 2026-12-12-ignatius-romans %})
+5. [《필라델피아인에게》]({% post_url 2026-12-12-ignatius-philadelphians %})
+6. [《서머나인에게》]({% post_url 2026-12-12-ignatius-smyrnaeans %})
+7. [《폴리카르포스에게》]({% post_url 2026-12-12-ignatius-polycarp %})
+
 ---
 
 **원문**: James Tauber·Seumas Macdonald 편, *Apostolic Fathers* (Kirsopp Lake 1912년 판 교정본), [github.com/jtauber/apostolic-fathers](https://github.com/jtauber/apostolic-fathers), CC BY-SA 4.0. 그리스어 원문을 한국어로 옮김.
