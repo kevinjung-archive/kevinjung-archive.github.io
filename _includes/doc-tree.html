@@ -1,19 +1,38 @@
+<style>
+  .doc-tree .doc-tree-home { display: block; font-weight: 600; margin-bottom: 14px; }
+  .doc-tree .doc-tree-heading { display: block; font-weight: 600; margin-bottom: 6px; }
+  .doc-tree .doc-tree-root > li { margin: 6px 0 6px 4px; }
+  .doc-tree .doc-tree-group > summary { margin: 0; }
+  .doc-tree .doc-tree-posts { margin: 4px 0 8px 0; }
+  .doc-tree a.current, .doc-tree li.current > a { font-weight: 700; color: #111; }
+  @media (min-width: 801px) { .doc-tree > summary { display: none; } }
+</style>
 <details class="doc-tree" open>
-  <summary>교부 문헌</summary>
-  <ul class="doc-tree-authors">
+  <summary>목차</summary>
+  <a class="doc-tree-home{% if page.url == '/about/' %} current{% endif %}" href="{{ '/about/' | relative_url }}">소개</a>
+  <span class="doc-tree-heading">교부 문헌</span>
+  <ul class="doc-tree-root">
     {% for author in site.data.authors %}
       {% assign author_posts = site.categories[author.name] %}
       {% if author_posts %}
         {% assign author_posts = author_posts | sort: "date" %}
+        {% assign intro = nil %}
+        {% assign in_group = false %}
+        {% for p in author_posts %}
+          {% unless p.in_series %}{% assign intro = p %}{% endunless %}
+          {% if p.url == page.url %}{% assign in_group = true %}{% endif %}
+        {% endfor %}
         <li>
-          <span class="doc-tree-author">{{ author.name }}</span>
-          <ul class="doc-tree-posts">
-            {% for post in author_posts %}
-              <li{% if post.url == page.url %} class="current"{% endif %}>
-                <a href="{{ post.url | relative_url }}">{% if post.in_series %}{{ post.title | remove_first: author.prefix }}{% else %}소개{% endif %}</a>
-              </li>
-            {% endfor %}
-          </ul>
+          <details class="doc-tree-group"{% if in_group %} open{% endif %}>
+            <summary>{% if intro %}<a href="{{ intro.url | relative_url }}"{% if intro.url == page.url %} class="current"{% endif %}>{{ author.label | default: intro.title }}</a>{% else %}{{ author.label | default: author.name }}{% endif %}</summary>
+            <ul class="doc-tree-posts">
+              {% for p in author_posts %}
+                {% if p.in_series %}
+                  <li{% if p.url == page.url %} class="current"{% endif %}><a href="{{ p.url | relative_url }}">{{ p.title | remove_first: author.prefix }}</a></li>
+                {% endif %}
+              {% endfor %}
+            </ul>
+          </details>
         </li>
       {% endif %}
     {% endfor %}
