@@ -1,4 +1,36 @@
-{%- include head.html -%} {%- include header.html -%}
-{%- include doc-tree.html -%}
-{{ content }}
-{%- include footer.html -%}
+<!DOCTYPE html>
+<html lang="{{ page.lang | default: site.lang | default: "ko" }}">
+  {%- include head.html -%}
+  <style>
+    .wrapper.with-tree { max-width: 1100px; display: flex; gap: 40px; align-items: flex-start; }
+    .doc-tree { flex: 0 0 220px; position: sticky; top: 20px; max-height: calc(100vh - 40px); overflow-y: auto; font-size: 15px; }
+    .doc-tree summary { font-weight: 600; cursor: pointer; margin-bottom: 8px; }
+    .doc-tree ul { list-style: none; margin: 0; padding: 0; }
+    .doc-tree-author { display: block; font-weight: 600; margin-top: 10px; }
+    .doc-tree-posts li { margin: 4px 0 4px 12px; }
+    .doc-tree-posts li.current a { font-weight: 700; color: #111; }
+    .doc-main { flex: 1 1 auto; min-width: 0; }
+    @media (max-width: 800px) {
+      .wrapper.with-tree { display: block; }
+      .doc-tree { position: static; max-height: none; margin-bottom: 24px; border-bottom: 1px solid #e8e8e8; padding-bottom: 12px; }
+    }
+  </style>
+  <body>
+    {%- include header.html -%}
+    <main class="page-content" aria-label="Content">
+      <div class="wrapper with-tree">
+        {%- include doc-tree.html -%}
+        <div class="doc-main">
+          {{ content }}
+        </div>
+      </div>
+    </main>
+    {%- include footer.html -%}
+    <script>
+      if (window.innerWidth <= 800) {
+        var t = document.querySelector('.doc-tree');
+        if (t) t.removeAttribute('open');
+      }
+    </script>
+  </body>
+</html>
