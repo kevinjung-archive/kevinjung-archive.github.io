@@ -5,12 +5,13 @@ permalink: /contents/
 ---
 
 {% for author in site.data.authors %}
-{% assign posts = site.categories[author.name] | sort: "date" %}
-{% if posts.size > 0 %}
+{% assign author_posts = site.categories[author.name] %}
+{% if author_posts %}
+{% assign author_posts = author_posts | sort: "date" %}
 ## {{ author.name }}
 
 <ul>
-{% for post in posts %}
+{% for post in author_posts %}
   <li><a href="{{ post.url | relative_url }}">{{ post.title | remove_first: author.prefix }}</a></li>
 {% endfor %}
 </ul>
