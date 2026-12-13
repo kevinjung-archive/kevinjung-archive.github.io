@@ -251,8 +251,10 @@ strong { font-weight: 600; }
 .ref-tip {
   position: absolute; z-index: 30; display: none; flex-direction: column; gap: 2px;
   padding: 10px 14px; border-radius: 16px;
-  background: #1d1d1f; color: #fff !important; text-decoration: none !important;
-  font-family: var(--font); font-size: 14px; line-height: 1.4; box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+  background: #fff; color: var(--ink) !important; text-decoration: none !important;
+  border: 1px solid rgba(0,0,0,0.06);
+  font-family: var(--font); font-size: 14px; line-height: 1.4;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.04), 0 10px 30px rgba(0,0,0,0.10);
 }
-.ref-tip span { color: #d2d2d7; font-size: 13px; }
-.ref-tip b { color: #2997ff; font-weight: 600; }
+.ref-tip span { color: #6e6e73; font-size: 13px; }
+.ref-tip b { color: #0066cc; font-weight: 600; }
