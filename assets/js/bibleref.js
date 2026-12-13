@@ -42,13 +42,10 @@
   var tip = document.createElement('a');
   tip.className = 'ref-tip'; tip.target = '_blank'; tip.rel = 'noopener';
   document.body.appendChild(tip);
-  var open = null;
+  var open = null, timer = null;
+  var hover = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   function hide() { tip.style.display = 'none'; open = null; }
-  document.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('a.ref');
-    if (a) {
-      e.preventDefault();
-      if (open === a) { hide(); return; }
+  function show(a) {
       tip.href = a.dataset.url;
       tip.innerHTML = '';
       var l = document.createElement('span'); l.textContent = a.dataset.label;
@@ -59,9 +56,24 @@
       var x = Math.max(12, Math.min(window.innerWidth - w - 12, r.left + r.width / 2 - w / 2));
       tip.style.left = x + window.scrollX + 'px';
       tip.style.top = r.bottom + window.scrollY + 8 + 'px';
-      open = a; return;
-    }
-    if (!e.target.closest || !e.target.closest('.ref-tip')) hide();
-  });
+      open = a;
+  }
+  if (hover) {
+    // PC: 마우스를 올리면 말풍선, 누르면 바로 이동
+    document.querySelectorAll('a.ref').forEach(function (a) {
+      a.href = a.dataset.url; a.target = '_blank'; a.rel = 'noopener';
+      a.addEventListener('mouseenter', function () { clearTimeout(timer); show(a); });
+      a.addEventListener('mouseleave', function () { timer = setTimeout(hide, 250); });
+    });
+    tip.addEventListener('mouseenter', function () { clearTimeout(timer); });
+    tip.addEventListener('mouseleave', function () { timer = setTimeout(hide, 250); });
+  } else {
+    // 휴대폰: 한 번 누르면 말풍선, 말풍선을 누르면 이동
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a.ref');
+      if (a) { e.preventDefault(); if (open === a) hide(); else show(a); return; }
+      if (!e.target.closest || !e.target.closest('.ref-tip')) hide();
+    });
+  }
   window.addEventListener('scroll', function () { if (open) hide(); }, { passive: true });
 })();
