@@ -11,7 +11,7 @@ in_series: true
 
 <figure>
   <img src="{{ '/assets/images/magnesia-ionic-capital.jpg' | relative_url }}" alt="유적지 풀밭에 놓인 아르테미스 신전의 이오니아식 기둥머리">
-  <figcaption>마그네시아의 무너진 아르테미스 레우코프리에네 신전의 이오니아식 기둥머리.
+  <figcaption>마그네시아의 아르테미스 레우코프리에네 신전 유적에 남은 이오니아식 기둥머리.
     <span class="credit">사진: Mark Landon, <a href="https://commons.wikimedia.org/wiki/File:Magnesia_on_the_Maeander_Temple_of_Artemis_Ionic_capital.jpg">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.ko">CC BY 4.0</a></span>
   </figcaption>
 </figure>
