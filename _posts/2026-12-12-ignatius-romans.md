@@ -9,6 +9,20 @@ in_series: true
 
 **배경 설명과 주요 내용 요약:** 이 편지는 서머나에서 8월 24일에 작성되었다. 편지 끝(10장 3절)에 '9월 칼렌다이 9일 전'이라고 적혀 있으며, 일곱 편지 중 날짜가 적힌 유일한 편지다. 이그나티우스는 서머나에서 그곳 감독 폴리카르포스의 환대를 받았고, 에베소·마그네시아·트랄레스 교회가 보낸 대표들을 맞아 그 세 교회에 편지를 썼다. 《로마인에게》는 아직 가 보지 못한 로마 교회에 보낸 편지로, 먼저 로마로 가는 에베소 사람들이 가져갔다. 그는 로마의 신자들이 영향력을 써서 자신의 처형을 막으려 할까 염려했고, 그러지 말아 달라고 부탁하려고 이 편지를 썼다. 다른 여섯 편지와 달리 교회 안의 문제는 다루지 않는다.
 
+<figure class="portrait">
+  <img src="{{ '/assets/images/ignatius-lions-icon.jpg' | relative_url }}" alt="두 마리 사자에게 물리는 이그나티우스를 그린 이콘">
+  <figcaption>사자에게 물리는 이그나티우스. 17세기 이콘으로, 요안니스 아파카스의 작품으로 추정된다. 모스크바 푸시킨 미술관 소장.
+    <span class="credit"><a href="https://commons.wikimedia.org/wiki/File:Ignatius_of_Antiochie,_poss._by_Johann_Apakass_(17th_c.,_Pushkin_museum).jpg">Wikimedia Commons</a>, 퍼블릭 도메인</span>
+  </figcaption>
+</figure>
+
+<figure>
+  <img src="{{ '/assets/images/rome-colosseum.jpg' | relative_url }}" alt="로마의 콜로세움">
+  <figcaption>로마의 콜로세움. 80년에 완공된 원형 경기장으로, 이그나티우스가 이곳에서 맹수형을 받았다는 전승이 있다.
+    <span class="credit"><a href="https://commons.wikimedia.org/wiki/File:Colosseo_2020.jpg">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ko">CC BY-SA 4.0</a></span>
+  </figcaption>
+</figure>
+
 ### 인사말
 
 하나님을 품은 자라고도 불리는 이그나티우스가 로마의 교회에 문안합니다. 로마 교회는 지극히 높으신 아버지와 그분의 외아들 예수 그리스도의 위엄 안에서 긍휼을 입었습니다. 또한 존재하는 모든 것을 뜻하신 분의 뜻 안에서, 우리 하나님 예수 그리스도의 사랑을 따라 사랑받고 빛을 받았습니다. 이 교회는 로마인들의 지역에서 상석(上席)에 앉아 있습니다. 하나님께 합당하고, 존귀하기에 합당하고, 복되다 일컬어지기에 합당하고, 칭찬받기에 합당하고, 뜻을 이루기에 합당하고, 정결하기에 합당하며, 사랑의 상석에 앉은 교회, 그리스도의 이름과 아버지의 이름을 지닌 교회입니다. 나는 아버지의 아들 예수 그리스도의 이름으로 이 교회에 문안합니다. 여러분은 영과 육으로 그분의 모든 계명 안에서 하나가 되었고, 하나님의 은혜로 흔들림 없이 충만하며, 온갖 낯선 물이 걸러져 깨끗해졌습니다(이단의 가르침에 물들지 않았다는 뜻). 그런 여러분에게 우리 하나님 예수 그리스도 안에서 흠 없는 큰 기쁨이 있기를 빕니다.
