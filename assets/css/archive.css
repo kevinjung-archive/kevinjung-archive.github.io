@@ -16,7 +16,7 @@
 }
 
 /* 기본 */
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; --fs: 1; }
 body {
   background: var(--parchment);
   color: var(--ink);
@@ -107,7 +107,7 @@ strong { font-weight: 600; }
 .post-meta { font-size: 13px; color: var(--mist); }
 
 /* 글 본문 */
-.post-content { font-size: 17px; line-height: 1.85; }
+.post-content { font-size: calc(18px * var(--fs)); line-height: 1.85; }
 .post-content p { margin: 0 0 18px; }
 .post-content h2 {
   font-size: 22px; font-weight: 600; letter-spacing: -0.015em;
@@ -152,7 +152,7 @@ strong { font-weight: 600; }
 
 /* 모바일 */
 @media (max-width: 800px) {
-  body { font-size: 16px; }
+  body { font-size: 17px; }
   .page-content { padding: 24px 0 56px; }
   .wrapper.with-tree { display: block; padding: 0 20px; }
   .doc-main { max-width: none; }
@@ -171,11 +171,14 @@ strong { font-weight: 600; }
   .doc-tree[open] { padding-bottom: 12px; }
   .doc-tree-posts li a { padding: 7px 0 7px 14px; }   /* 손가락으로 누르기 좋게 */
   .post-title, .page-heading { font-size: 28px; }
-  .post-content { font-size: 16px; line-height: 1.8; }
-  .post-content h2 { font-size: 20px; margin-top: 44px; }
-  .post-content blockquote { font-size: 14.5px; padding: 12px 14px; }
+  .post-content { font-size: calc(18px * var(--fs)); line-height: 1.8; }
+  .post-content h2 { font-size: calc(21px * var(--fs)); margin-top: 44px; }
+  .post-content blockquote { font-size: calc(16px * var(--fs)); padding: 12px 14px; }
   .post-list > li { padding: 20px; }
-  .post-link { font-size: 19px; }
+  .post-link { font-size: 20px; }
+  .post-list p { font-size: calc(16px * var(--fs)); }
+  .doc-tree { font-size: 16px; }
+  .post-meta { font-size: 14px; }
   .site-header .wrapper, .site-footer .wrapper { padding: 0 20px; }
 }
 
@@ -198,3 +201,32 @@ strong { font-weight: 600; }
   .post-content img { border-radius: 12px; }
   .post-content figure.portrait img { max-width: 60%; }
 }
+
+/* 본문 크기 */
+.post-content h2 { font-size: calc(22px * var(--fs)); }
+.post-content blockquote { font-size: calc(15px * var(--fs)); }
+.post-list p { font-size: calc(15px * var(--fs)); }
+.post-content figcaption { font-size: calc(14px * var(--fs)); }
+.post-content figcaption .credit { font-size: calc(12.5px * var(--fs)); }
+
+/* 지도처럼 화면 크기에 따라 바뀌는 그림 */
+.post-content figure.wide picture { display: block; }
+.post-content figure.map img { border: 1px solid #e8e8ed; }
+
+/* 글자 크기 조절 버튼 */
+.fs-ctl {
+  position: fixed; right: 16px; bottom: 16px; z-index: 20;
+  display: flex; gap: 2px; padding: 4px;
+  background: rgba(255,255,255,0.85); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border: 1px solid #d2d2d7; border-radius: 999px; box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+}
+.fs-ctl button {
+  font: inherit; font-family: var(--font); font-weight: 600; color: var(--ink);
+  background: none; border: 0; border-radius: 999px; min-width: 48px; height: 40px; padding: 0 12px; cursor: pointer;
+}
+.fs-ctl button:active { background: #e8e8ed; }
+.fs-ctl .small { font-size: 14px; } .fs-ctl .big { font-size: 19px; }
+@media print { .fs-ctl { display: none; } }
+.post-content figure.mobile-only { display: none; }
+@media (max-width: 800px) { .post-content figure.mobile-only { display: block; } }
+@media (max-width: 800px) { .page-content { padding-bottom: 96px; } }

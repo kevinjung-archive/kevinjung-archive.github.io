@@ -14,7 +14,24 @@
       </div>
     </main>
     {%- include footer.html -%}
+    <div class="fs-ctl" role="group" aria-label="본문 글자 크기">
+      <button type="button" class="small" data-fs="-1" aria-label="글자 작게">가−</button>
+      <button type="button" class="big" data-fs="1" aria-label="글자 크게">가+</button>
+    </div>
     <script>
+      (function () {
+        var steps = [0.9, 1, 1.12, 1.25, 1.4], i = 1;
+        try { var v = parseInt(localStorage.getItem('fs-step'), 10); if (v >= 0 && v < steps.length) i = v; } catch (e) {}
+        function apply() { document.documentElement.style.setProperty('--fs', steps[i]); }
+        apply();
+        document.querySelectorAll('.fs-ctl button').forEach(function (b) {
+          b.addEventListener('click', function () {
+            i = Math.max(0, Math.min(steps.length - 1, i + parseInt(b.getAttribute('data-fs'), 10)));
+            apply();
+            try { localStorage.setItem('fs-step', i); } catch (e) {}
+          });
+        });
+      })();
       if (window.innerWidth <= 800) {
         var t = document.querySelector('.doc-tree');
         if (t) t.removeAttribute('open');
