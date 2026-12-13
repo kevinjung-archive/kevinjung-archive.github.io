@@ -1,12 +1,3 @@
-<style>
-  .doc-tree .doc-tree-home { display: block; font-weight: 600; margin-bottom: 14px; }
-  .doc-tree .doc-tree-heading { display: block; font-weight: 600; margin-bottom: 6px; }
-  .doc-tree .doc-tree-root > li { margin: 6px 0 6px 4px; }
-  .doc-tree .doc-tree-group > summary { margin: 0; }
-  .doc-tree .doc-tree-posts { margin: 4px 0 8px 0; }
-  .doc-tree a.current, .doc-tree li.current > a { font-weight: 700; color: #111; }
-  @media (min-width: 801px) { .doc-tree > summary { display: none; } }
-</style>
 <details class="doc-tree" open>
   <summary>목차</summary>
   <a class="doc-tree-home{% if page.url == '/about/' %} current{% endif %}" href="{{ '/about/' | relative_url }}">소개</a>
