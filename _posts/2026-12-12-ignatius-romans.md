@@ -19,7 +19,7 @@ in_series: true
 <figure>
   <img src="{{ '/assets/images/rome-colosseum.jpg' | relative_url }}" alt="로마의 콜로세움">
   <figcaption>로마의 콜로세움. 80년에 완공된 원형 경기장으로, 이그나티우스가 이곳에서 맹수형을 받았다는 전승이 있다.
-    <span class="credit"><a href="https://commons.wikimedia.org/wiki/File:Colosseo_2020.jpg">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ko">CC BY-SA 4.0</a></span>
+    <span class="credit">사진: FeaturedPics, <a href="https://commons.wikimedia.org/wiki/File:Colosseo_2020.jpg">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ko">CC BY-SA 4.0</a></span>
   </figcaption>
 </figure>
 
