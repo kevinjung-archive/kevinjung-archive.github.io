@@ -216,16 +216,17 @@ strong { font-weight: 600; }
 /* 글자 크기 조절 버튼 */
 .fs-ctl {
   position: fixed; right: 16px; bottom: 16px; z-index: 20;
-  display: flex; gap: 2px; padding: 4px;
+  display: flex; align-items: center; gap: 2px; padding: 4px;
   background: rgba(255,255,255,0.85); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px);
   border: 1px solid #d2d2d7; border-radius: 999px; box-shadow: 0 4px 16px rgba(0,0,0,0.08);
 }
 .fs-ctl button {
   font: inherit; font-family: var(--font); font-weight: 600; color: var(--ink);
-  background: none; border: 0; border-radius: 999px; min-width: 48px; height: 40px; padding: 0 12px; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; line-height: 1;
+  background: none; border: 0; border-radius: 999px; min-width: 52px; height: 42px; padding: 0 12px; cursor: pointer;
 }
 .fs-ctl button:active { background: #e8e8ed; }
-.fs-ctl .small { font-size: 14px; } .fs-ctl .big { font-size: 19px; }
+.fs-ctl .small { font-size: 15px; } .fs-ctl .big { font-size: 19px; }
 @media print { .fs-ctl { display: none; } }
 .post-content figure.mobile-only { display: none; }
 @media (max-width: 800px) { .post-content figure.mobile-only { display: block; } }
