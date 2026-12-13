@@ -9,6 +9,20 @@ in_series: true
 
 **배경 설명과 주요 내용 요약:** 이 편지는 서머나에서 작성된 것으로 보인다. 마그네시아는 에베소 남동쪽 마이안드로스강 가에 있던 도시다. 이그나티우스가 서머나에 머물 때 마그네시아 교회는 감독 다마스와 장로 바수스와 아폴로니오스, 집사 조티온을 보내 그를 찾아보게 했다. 다마스는 젊은 감독이었던 것으로 보이며, 이그나티우스는 교인들에게 감독의 나이를 보지 말고 그를 존중하라고 당부한다. 편지의 또 다른 축은 유대교의 관습을 따르게 하려는 가르침에 대한 경계로, 안식일 대신 주님의 날을 따라 살라고 권한다. 편지를 전한 사람은 적혀 있지 않으며, 마그네시아 대표들이 돌아가며 가져갔을 것으로 추정된다.
 
+<figure>
+  <img src="{{ '/assets/images/magnesia-temple-reconstruction.jpg' | relative_url }}" alt="마그네시아의 아르테미스 레우코프리에네 신전 정면 복원도">
+  <figcaption>마그네시아의 아르테미스 레우코프리에네 신전 복원도(19세기). 헬레니즘 시대에 세워진 이 신전은 도시의 중심 성소였다.
+    <span class="credit">작자 미상, <a href="https://commons.wikimedia.org/wiki/File:Reconstruction_drawing_of_the_Temple_of_Diana,_Magnesia_on_the_Maeander,_Turkey_(01).jpg">Wikimedia Commons</a>, 퍼블릭 도메인</span>
+  </figcaption>
+</figure>
+
+<figure>
+  <img src="{{ '/assets/images/magnesia-ionic-capital.jpg' | relative_url }}" alt="유적지 풀밭에 놓인 아르테미스 신전의 이오니아식 기둥머리">
+  <figcaption>같은 신전의 이오니아식 기둥머리. 지금은 유적지 풀밭에 흩어져 있다.
+    <span class="credit">사진: Mark Landon, <a href="https://commons.wikimedia.org/wiki/File:Magnesia_on_the_Maeander_Temple_of_Artemis_Ionic_capital.jpg">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.ko">CC BY 4.0</a></span>
+  </figcaption>
+</figure>
+
 ### 인사말
 
 하나님을 품은 자라고도 불리는 이그나티우스가, 우리 구주 그리스도 예수 안에서 아버지 하나님의 은혜로 복을 받은 교회에 문안합니다. 나는 그리스도 예수 안에서 마이안드로스강 가의 마그네시아에 있는 교회에 문안하며, 아버지 하나님과 예수 그리스도 안에서 넘치는 기쁨이 있기를 빕니다.
