@@ -49,6 +49,9 @@
           t.parentNode.replaceChild(frag, t);
         });
       });
+    </script>
+    <script src="{{ '/assets/js/bibleref.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+    <script>
       (function () {
         var steps = [0.9, 1, 1.12, 1.25, 1.4], i = 1;
         try { var v = parseInt(localStorage.getItem('fs-step'), 10); if (v >= 0 && v < steps.length) i = v; } catch (e) {}
