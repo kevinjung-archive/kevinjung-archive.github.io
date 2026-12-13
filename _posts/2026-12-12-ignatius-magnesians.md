@@ -117,7 +117,7 @@ in_series: true
 
 ---
 
-**원문**: James Tauber·Seumas Macdonald 편, *Apostolic Fathers* (Kirsopp Lake 1912년 판 교정본), [github.com/jtauber/apostolic-fathers](https://github.com/jtauber/apostolic-fathers), CC BY-SA 4.0. 그리스어 원문을 한국어로 옮김.
+**그리스어 본문**: Kirsopp Lake 편, *The Apostolic Fathers* (Loeb Classical Library, 1912). 디지털 교정본은 James Tauber·Seumas Macdonald, *[Open Apostolic Fathers](https://github.com/jtauber/apostolic-fathers)* (2019, CC BY-SA 4.0)를 사용함.
 
 **번역**: Claude(Anthropic)로 초벌 번역하고 Kevin Jung이 검토·수정함.
 
