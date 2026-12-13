@@ -178,3 +178,23 @@ strong { font-weight: 600; }
   .post-link { font-size: 19px; }
   .site-header .wrapper, .site-footer .wrapper { padding: 0 20px; }
 }
+
+/* 본문 이미지와 설명 글 */
+.post-content figure { margin: 36px 0; }
+.post-content img {
+  display: block; max-width: 100%; height: auto;
+  border-radius: 18px; margin: 0 auto;
+  background: var(--bone);
+}
+.post-content figure.portrait img { max-width: 300px; }   /* 세로로 긴 그림은 폭을 줄여서 */
+.post-content figcaption {
+  margin-top: 12px; text-align: center;
+  font-size: 13px; line-height: 1.6; color: var(--mist);
+}
+.post-content figcaption .credit { display: block; font-size: 12px; color: var(--mist); }
+.post-content figcaption a, .post-content figcaption a:visited { color: var(--mist); text-decoration: underline; text-underline-offset: 2px; }
+@media (max-width: 800px) {
+  .post-content figure { margin: 28px 0; }
+  .post-content img { border-radius: 12px; }
+  .post-content figure.portrait img { max-width: 60%; }
+}
