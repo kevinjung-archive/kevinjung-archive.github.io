@@ -226,7 +226,7 @@ strong { font-weight: 600; }
   background: none; border: 0; border-radius: 999px; min-width: 52px; height: 42px; padding: 0 12px; cursor: pointer;
 }
 .fs-ctl button:active { background: #e8e8ed; }
-.fs-ctl .small { font-size: 15px; } .fs-ctl .big { font-size: 19px; }
+.fs-ctl .small { font-size: 15px; padding-top: 5px; } .fs-ctl .big { font-size: 19px; }
 @media print { .fs-ctl { display: none; } }
 .post-content figure.mobile-only { display: none; }
 @media (max-width: 800px) { .post-content figure.mobile-only { display: block; } }
