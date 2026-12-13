@@ -9,6 +9,20 @@ in_series: true
 
 **배경 설명과 주요 내용 요약:** 이 편지는 서머나에서 작성되었다. 트랄레스는 에베소 동쪽 마이안드로스강 골짜기의 도시로, 오늘날 튀르키예의 아이든이다. 이그나티우스는 서머나에 머무는 동안 트랄레스 교회의 감독 폴리비오스를 맞았다. 그는 이 교회를 직접 찾아간 적이 없는 것으로 보이며, 폴리비오스에게서 교회 소식을 들었다. 편지는 감독을 중심으로 하나가 되라고 당부하고, 그리스도가 고난받은 것처럼 보였을 뿐이라고 가르치는 무리를 경계하게 한다. 편지를 가져간 사람은 적혀 있지 않다. 폴리비오스가 돌아가는 길에 가져갔으리라고 보기도 한다.
 
+<figure>
+  <img src="{{ '/assets/images/tralles-gymnasium.jpg' | relative_url }}" alt="트랄레스 유적에 남은 김나지움의 세 아치">
+  <figcaption>트랄레스 유적에 남은 2세기 김나지움(체육·교육 시설)의 아치. 아이든 사람들은 '세 개의 눈'(위치괴즐레르)이라고 부른다.
+    <span class="credit">사진: Ahmet KAYNARPUNAR, <a href="https://commons.wikimedia.org/wiki/File:Tralleis,_AYDIN_-_panoramio.jpg">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ko">CC BY-SA 3.0</a></span>
+  </figcaption>
+</figure>
+
+<figure class="portrait">
+  <img src="{{ '/assets/images/tralles-coin.jpg' | relative_url }}" alt="트랄레스에서 주조된 은화. 뱀이 기어 나오는 상자와 담쟁이 화환이 새겨져 있다">
+  <figcaption>트랄레스에서 주조된 은화(키스토포로스, 기원전 2~1세기). 뱀이 기어 나오는 디오니소스 제의용 상자와 담쟁이 화환이 새겨져 있다.
+    <span class="credit">튀빙겐 대학 고전고고학연구소, <a href="https://commons.wikimedia.org/wiki/File:M%C3%BCnze_aus_Tralleis,_Vorderseite.jpg">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ko">CC BY-SA 4.0</a></span>
+  </figcaption>
+</figure>
+
 ### 인사말
 
 하나님을 품은 자라고도 불리는 이그나티우스가 아시아의 트랄레스에 있는 거룩한 교회에 문안합니다. 트랄레스 교회는 예수 그리스도의 아버지 하나님께 사랑받는 교회, 택함을 받고 하나님께 합당한 교회입니다. 또 우리의 소망인 예수 그리스도의 고난으로 영과 육이 평안을 누리는 교회입니다. 우리는 그분께로 다시 살아나기를 소망합니다. 나는 사도의 방식대로(사도들의 편지처럼 문안한다는 뜻) 하나님의 충만하심 안에서 이 교회에 문안하며, 넘치는 기쁨이 있기를 빕니다.
