@@ -26,6 +26,29 @@
         var v = document.createElement('span'); v.className = 'v'; v.textContent = m[1];
         p.insertBefore(v, p.firstChild); p.classList.add('vp');
       });
+      document.querySelectorAll('.post-content p.vp').forEach(function (p) {
+        var w = document.createTreeWalker(p, NodeFilter.SHOW_TEXT), nodes = [], n;
+        while ((n = w.nextNode())) nodes.push(n);
+        var depth = 0, run = null;
+        nodes.forEach(function (t) {
+          if (t.parentNode.classList && t.parentNode.classList.contains('v')) return;
+          var s = t.nodeValue, frag = document.createDocumentFragment(), buf = '';
+          function flush() {
+            if (!buf) return;
+            if (depth > 0 || run) { var sp = document.createElement('span'); sp.className = 'note'; sp.textContent = buf; frag.appendChild(sp); }
+            else frag.appendChild(document.createTextNode(buf));
+            buf = '';
+          }
+          for (var i = 0; i < s.length; i++) {
+            var c = s[i];
+            if (c === '(') { if (depth === 0) { flush(); run = true; } depth++; buf += c; }
+            else if (c === ')' && depth > 0) { buf += c; depth--; if (depth === 0) { flush(); run = null; } }
+            else buf += c;
+          }
+          flush();
+          t.parentNode.replaceChild(frag, t);
+        });
+      });
       (function () {
         var steps = [0.9, 1, 1.12, 1.25, 1.4], i = 1;
         try { var v = parseInt(localStorage.getItem('fs-step'), 10); if (v >= 0 && v < steps.length) i = v; } catch (e) {}

@@ -124,7 +124,7 @@ strong { font-weight: 600; }
 .post-content blockquote {
   background: var(--bone);
   border: 0;
-  border-radius: 12px;
+  border-radius: 24px;
   margin: -4px 0 22px; padding: 16px 20px;
   font-size: 15px; line-height: 1.75; font-style: normal; letter-spacing: 0;
   color: var(--ink-soft);
@@ -136,7 +136,7 @@ strong { font-weight: 600; }
 .post-list-heading { font-size: 13px; font-weight: 600; color: var(--mist); letter-spacing: 0.04em; margin-bottom: 16px; }
 .post-list { margin: 0; list-style: none; }
 .post-list > li {
-  background: var(--bone); border: 0; border-radius: 18px;
+  background: var(--bone); border: 0; border-radius: 36px;
   padding: 28px; margin-bottom: 20px;
 }
 .post-list h3 { margin: 4px 0 10px; }
@@ -158,7 +158,7 @@ strong { font-weight: 600; }
   .doc-main { max-width: none; }
   .doc-tree {
     position: static; max-height: none; overflow: visible;
-    background: var(--bone); border: 0; border-radius: 12px;
+    background: var(--bone); border: 0; border-radius: 24px;
     padding: 0 16px; margin-bottom: 32px; font-size: 15px;
   }
   .doc-tree > summary {
@@ -240,3 +240,6 @@ strong { font-weight: 600; }
   font-variant-numeric: tabular-nums; user-select: none;
 }
 @media (max-width: 800px) { .post-content p.vp { padding-left: 26px; } }
+
+/* 번역자가 덧붙인 괄호 설명 */
+.post-content .note { color: #5b84b1; }
