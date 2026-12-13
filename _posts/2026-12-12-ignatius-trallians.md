@@ -16,13 +16,6 @@ in_series: true
   </figcaption>
 </figure>
 
-<figure class="portrait">
-  <img src="{{ '/assets/images/tralles-coin.jpg' | relative_url }}" alt="트랄레스에서 주조된 은화. 뱀이 기어 나오는 상자와 담쟁이 화환이 새겨져 있다">
-  <figcaption>트랄레스에서 주조된 은화(키스토포로스, 기원전 2~1세기). 뱀이 기어 나오는 디오니소스 제의용 상자와 담쟁이 화환이 새겨져 있다.
-    <span class="credit">튀빙겐 대학 고전고고학연구소, <a href="https://commons.wikimedia.org/wiki/File:M%C3%BCnze_aus_Tralleis,_Vorderseite.jpg">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ko">CC BY-SA 4.0</a></span>
-  </figcaption>
-</figure>
-
 ### 인사말
 
 하나님을 품은 자라고도 불리는 이그나티우스가 아시아의 트랄레스에 있는 거룩한 교회에 문안합니다. 트랄레스 교회는 예수 그리스도의 아버지 하나님께 사랑받는 교회, 택함을 받고 하나님께 합당한 교회입니다. 또 우리의 소망인 예수 그리스도의 고난으로 영과 육이 평안을 누리는 교회입니다. 우리는 그분께로 다시 살아나기를 소망합니다. 나는 사도의 방식대로(사도들의 편지처럼 문안한다는 뜻) 하나님의 충만하심 안에서 이 교회에 문안하며, 넘치는 기쁨이 있기를 빕니다.
