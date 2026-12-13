@@ -1,14 +1,15 @@
-/* 본문 괄호 속 성경 위치 표기(예: 갈 1:1)를 바이블노트 링크로 바꾼다.
+/* 본문 괄호 속 성경 위치 표기(예: 갈 1:1)를 bible.com 개역한글 링크로 바꾼다.
    한 번 누르면 말풍선이 뜨고, 말풍선을 누르면 이동한다. */
 (function () {
   var OT = ['창세기','출애굽기','레위기','민수기','신명기','여호수아','사사기','룻기','사무엘상','사무엘하','열왕기상','열왕기하','역대상','역대하','에스라','느헤미야','에스더','욥기','시편','잠언','전도서','아가','이사야','예레미야','예레미야애가','에스겔','다니엘','호세아','요엘','아모스','오바댜','요나','미가','나훔','하박국','스바냐','학개','스가랴','말라기'];
   var OTa = ['창','출','레','민','신','수','삿','룻','삼상','삼하','왕상','왕하','대상','대하','스','느','에','욥','시','잠','전','아','사','렘','애','겔','단','호','욜','암','옵','욘','미','나','합','습','학','슥','말'];
   var NT = ['마태복음','마가복음','누가복음','요한복음','사도행전','로마서','고린도전서','고린도후서','갈라디아서','에베소서','빌립보서','골로새서','데살로니가전서','데살로니가후서','디모데전서','디모데후서','디도서','빌레몬서','히브리서','야고보서','베드로전서','베드로후서','요한일서','요한이서','요한삼서','유다서','요한계시록'];
   var NTa = ['마','막','눅','요','행','롬','고전','고후','갈','엡','빌','골','살전','살후','딤전','딤후','딛','몬','히','약','벧전','벧후','요일','요이','요삼','유','계'];
+  var OTu = 'GEN EXO LEV NUM DEU JOS JDG RUT 1SA 2SA 1KI 2KI 1CH 2CH EZR NEH EST JOB PSA PRO ECC SNG ISA JER LAM EZK DAN HOS JOL AMO OBA JON MIC NAM HAB ZEP HAG ZEC MAL'.split(' ');
+  var NTu = 'MAT MRK LUK JHN ACT ROM 1CO 2CO GAL EPH PHP COL 1TH 2TH 1TI 2TI TIT PHM HEB JAS 1PE 2PE 1JN 2JN 3JN JUD REV'.split(' ');
   var B = {};
-  function pad(n) { return (n < 10 ? '0' : '') + n; }
-  OTa.forEach(function (a, i) { B[a] = { code: 'OLD' + pad(i + 1), name: OT[i] }; });
-  NTa.forEach(function (a, i) { B[a] = { code: 'NEW' + pad(i + 1), name: NT[i] }; });
+  OTa.forEach(function (a, i) { B[a] = { code: OTu[i], name: OT[i] }; });
+  NTa.forEach(function (a, i) { B[a] = { code: NTu[i], name: NT[i] }; });
   var abbr = OTa.concat(NTa).sort(function (x, y) { return y.length - x.length; }).join('|');
   // "고전 15:32" 또는 같은 책이 이어질 때 "; 16:8"
   var re = new RegExp('(^|[^가-힣])(' + abbr + ') (\\d+):(\\d+(?:~\\d+)?)|([;,] )(\\d+):(\\d+(?:~\\d+)?)', 'g');
@@ -16,7 +17,8 @@
   function link(book, ch, vs, text) {
     var a = document.createElement('a');
     a.className = 'ref'; a.textContent = text; a.href = '#';
-    a.dataset.url = 'https://www.biblenote.kr/read.html?translation=H1_GAE&book=' + B[book].code + '&chapter=' + ch;
+    // 88 = 개역한글(KRV)
+    a.dataset.url = 'https://www.bible.com/bible/88/' + B[book].code + '.' + ch + '.' + vs.split('~')[0] + '.KRV';
     a.dataset.label = B[book].name + ' ' + ch + '장 ' + vs.replace('~', '~') + '절';
     return a;
   }
@@ -49,7 +51,7 @@
       tip.href = a.dataset.url;
       tip.innerHTML = '';
       var l = document.createElement('span'); l.textContent = a.dataset.label;
-      var g = document.createElement('b'); g.textContent = '바이블노트에서 보기 ›';
+      var g = document.createElement('b'); g.textContent = '개역한글로 보기 ›';
       tip.appendChild(l); tip.appendChild(g);
       tip.style.display = 'flex';
       var r = a.getBoundingClientRect(), w = tip.offsetWidth;
