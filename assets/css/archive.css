@@ -231,3 +231,12 @@ strong { font-weight: 600; }
 .post-content figure.mobile-only { display: none; }
 @media (max-width: 800px) { .post-content figure.mobile-only { display: block; } }
 @media (max-width: 800px) { .page-content { padding-bottom: 96px; } }
+
+/* 절 번호: 왼쪽 여백에 따로 세운다 */
+.post-content p.vp { position: relative; padding-left: 30px; }
+.post-content p.vp .v {
+  position: absolute; left: 0; top: 0.32em;
+  font-size: 0.72em; font-weight: 600; color: var(--link, #0066cc);
+  font-variant-numeric: tabular-nums; user-select: none;
+}
+@media (max-width: 800px) { .post-content p.vp { padding-left: 26px; } }

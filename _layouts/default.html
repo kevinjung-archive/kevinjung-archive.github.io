@@ -19,6 +19,13 @@
       <button type="button" class="big" data-fs="1" aria-label="글자 크게">가+</button>
     </div>
     <script>
+      document.querySelectorAll('.post-content > p').forEach(function (p) {
+        var m = p.firstChild && p.firstChild.nodeType === 3 && p.firstChild.nodeValue.match(/^\[(\d+)\]\s*/);
+        if (!m) return;
+        p.firstChild.nodeValue = p.firstChild.nodeValue.slice(m[0].length);
+        var v = document.createElement('span'); v.className = 'v'; v.textContent = m[1];
+        p.insertBefore(v, p.firstChild); p.classList.add('vp');
+      });
       (function () {
         var steps = [0.9, 1, 1.12, 1.25, 1.4], i = 1;
         try { var v = parseInt(localStorage.getItem('fs-step'), 10); if (v >= 0 && v < steps.length) i = v; } catch (e) {}
