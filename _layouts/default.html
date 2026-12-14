@@ -14,6 +14,8 @@
       </div>
     </main>
     {%- include footer.html -%}
+    <button type="button" class="toc-btn" aria-label="목차 열기" aria-expanded="false"><span class="toc-icon" aria-hidden="true"></span>목차</button>
+    <div class="toc-backdrop" hidden></div>
     <div class="fs-ctl" role="group" aria-label="본문 글자 크기">
       <button type="button" class="small" data-fs="-1" aria-label="글자 작게">가−</button>
       <button type="button" class="big" data-fs="1" aria-label="글자 크게">가+</button>
@@ -88,10 +90,24 @@
           });
         });
       })();
-      if (window.innerWidth <= 800) {
-        var t = document.querySelector('.doc-tree');
-        if (t) t.removeAttribute('open');
-      }
+      // 휴대폰: 왼쪽 아래 '목차' 버튼을 누르면 목차가 아래에서 올라온다
+      (function () {
+        var tree = document.querySelector('.doc-tree'), btn = document.querySelector('.toc-btn'),
+            bd = document.querySelector('.toc-backdrop'), root = document.documentElement;
+        if (!tree || !btn) return;
+        function open() {
+          root.classList.add('toc-open'); bd.hidden = false; btn.setAttribute('aria-expanded', 'true');
+          var cur = tree.querySelector('.doc-tree-posts li.current, a.current');
+          if (cur) tree.scrollTop = Math.max(0, cur.offsetTop - tree.clientHeight / 3);
+        }
+        function close() { root.classList.remove('toc-open'); bd.hidden = true; btn.setAttribute('aria-expanded', 'false'); }
+        btn.addEventListener('click', function () { root.classList.contains('toc-open') ? close() : open(); });
+        bd.addEventListener('click', close);
+        var c = tree.querySelector('.toc-close'); if (c) c.addEventListener('click', close);
+        tree.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', close); });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+        window.addEventListener('resize', function () { if (window.innerWidth > 800) close(); });
+      })();
     </script>
   </body>
 </html>

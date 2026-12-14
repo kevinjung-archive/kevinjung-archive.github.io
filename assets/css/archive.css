@@ -156,19 +156,16 @@ strong { font-weight: 600; }
   .page-content { padding: 24px 0 56px; }
   .wrapper.with-tree { display: block; padding: 0 20px; }
   .doc-main { max-width: none; }
+  /* 목차는 본문 위에 두지 않고, 왼쪽 아래 버튼으로 여는 시트로 띄운다 */
   .doc-tree {
-    position: static; max-height: none; overflow: visible;
-    background: var(--bone); border: 0; border-radius: 24px;
-    padding: 0 16px; margin-bottom: 32px; font-size: 15px;
+    display: none; position: fixed; left: 0; right: 0; bottom: 0; top: auto; z-index: 40;
+    max-height: 72vh; overflow-y: auto; overscroll-behavior: contain;
+    background: var(--parchment); border-radius: 24px 24px 0 0;
+    box-shadow: 0 -8px 32px rgba(0,0,0,0.14);
+    padding: 0 20px calc(20px + env(safe-area-inset-bottom)); margin: 0; font-size: 16px;
   }
-  .doc-tree > summary {
-    display: block; cursor: pointer; padding: 12px 0; font-weight: 600; color: var(--ink);
-    list-style: none;
-  }
-  .doc-tree > summary::-webkit-details-marker { display: none; }
-  .doc-tree > summary::after { content: "펼치기"; float: right; font-size: 13px; font-weight: 400; color: var(--ash); }
-  .doc-tree[open] > summary::after { content: "접기"; }
-  .doc-tree[open] { padding-bottom: 12px; }
+  .toc-open .doc-tree { display: block; }
+  .toc-open, .toc-open body { overflow: hidden; }
   .doc-tree-posts li a { padding: 7px 0 7px 14px; }   /* 손가락으로 누르기 좋게 */
   .post-title, .page-heading { font-size: 28px; }
   .post-content { font-size: calc(18px * var(--fs)); line-height: 1.8; }
@@ -258,3 +255,37 @@ strong { font-weight: 600; }
 }
 .ref-tip span { color: #6e6e73; font-size: 13px; }
 .ref-tip b { color: #0066cc; font-weight: 600; }
+
+/* 휴대폰 목차 버튼과 시트 */
+.toc-btn, .toc-backdrop, .toc-sheet-head, .toc-all { display: none; }
+@media (max-width: 800px) {
+  .toc-btn {
+    position: fixed; left: 16px; bottom: 16px; z-index: 20;
+    display: inline-flex; align-items: center; gap: 8px; height: 52px; padding: 0 18px;
+    font: inherit; font-family: var(--font); font-size: 16px; font-weight: 600; color: var(--ink);
+    background: rgba(255,255,255,0.85); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border: 1px solid #d2d2d7; border-radius: 999px; box-shadow: 0 4px 16px rgba(0,0,0,0.08); cursor: pointer;
+  }
+  .toc-btn:active { background: #e8e8ed; }
+  .toc-icon, .toc-icon::before, .toc-icon::after {
+    display: block; width: 16px; height: 2px; border-radius: 1px; background: var(--ink); position: relative;
+  }
+  .toc-icon::before, .toc-icon::after { content: ""; position: absolute; left: 0; }
+  .toc-icon::before { top: -5px; } .toc-icon::after { top: 5px; }
+  .toc-open .toc-btn { visibility: hidden; }
+  .toc-backdrop { position: fixed; inset: 0; z-index: 30; background: rgba(0,0,0,0.28); }
+  .toc-open .toc-backdrop { display: block; }
+  .doc-tree > summary { display: none; }
+  .toc-sheet-head {
+    display: flex; align-items: center; justify-content: space-between;
+    position: sticky; top: 0; z-index: 1; background: var(--parchment);
+    padding: 18px 0 12px; margin-bottom: 8px; border-bottom: 1px solid var(--hairline);
+    font-size: 17px; font-weight: 600; color: var(--ink);
+  }
+  .toc-close {
+    font: inherit; font-family: var(--font); font-size: 15px; font-weight: 500; color: var(--ember);
+    background: none; border: 0; padding: 6px 0 6px 12px; cursor: pointer;
+  }
+  .toc-all { display: block; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--hairline); font-size: 15px; }
+}
+@media print { .toc-btn, .toc-backdrop { display: none !important; } }

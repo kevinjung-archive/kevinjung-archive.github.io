@@ -1,5 +1,6 @@
 <details class="doc-tree" open>
   <summary>목차</summary>
+  <div class="toc-sheet-head"><span>목차</span><button type="button" class="toc-close" aria-label="목차 닫기">닫기</button></div>
   <a class="doc-tree-home{% if page.url == '/about/' %} current{% endif %}" href="{{ '/about/' | relative_url }}">소개</a>
   <span class="doc-tree-heading">교부 문헌</span>
   <ul class="doc-tree-root">
@@ -28,4 +29,5 @@
       {% endif %}
     {% endfor %}
   </ul>
+  <a class="toc-all" href="{{ '/contents/' | relative_url }}">전체 문헌 목록 보기</a>
 </details>
