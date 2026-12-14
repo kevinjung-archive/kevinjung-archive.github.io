@@ -289,3 +289,6 @@ strong { font-weight: 600; }
 /* 첫 화면 머리글 */
 .home-lead { font-size: calc(17px * var(--fs)); line-height: 1.8; color: var(--ink-soft); margin: 0 0 40px; }
 @media (max-width: 800px) { .home-lead { margin-bottom: 28px; } }
+
+/* 휴대폰: 머리글 오른쪽 위 메뉴(소개 하나뿐)는 숨기고, 소개는 목차 맨 위에서 연다 */
+@media (max-width: 800px) { .site-header .site-nav { display: none; } }
