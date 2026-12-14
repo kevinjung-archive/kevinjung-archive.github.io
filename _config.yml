@@ -8,3 +8,6 @@ permalink: /:categories/:title/
 show_excerpts: true
 header_pages:
   - about.md
+
+exclude:
+  - README.md
