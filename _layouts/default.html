@@ -50,15 +50,18 @@
         });
       });
       // 문장 옆에 붙은 출처 표기: (이레나이우스, 「이단 반박」 3권 3장 4절) 같은 괄호
-      document.querySelectorAll('.post-content p:not(.vp), .post-content li').forEach(function (p) {
+      document.querySelectorAll('.post-content p:not(.vp), .post-content li, .post-content figcaption').forEach(function (p) {
         var w = document.createTreeWalker(p, NodeFilter.SHOW_TEXT), nodes = [], n;
         while ((n = w.nextNode())) nodes.push(n);
-        var re = /\((?:[가-힣·\s]+,\s)?「[^()]*?\)/g;
+        var re = /\([^()]*\)/g;
+        var cite = /^\((?:[가-힣·\s]+,\s)?「/;   // (이레나이우스, 「이단 반박」 3권 3장 4절)
+        var bible = /^\((?:창|출|레|민|신|수|삿|룻|삼상|삼하|왕상|왕하|대상|대하|스|느|에|욥|시|잠|전|아|사|렘|애|겔|단|호|욜|암|옵|욘|미|나|합|습|학|슥|말|마|막|눅|요|행|롬|고전|고후|갈|엡|빌|골|살전|살후|딤전|딤후|딛|몬|히|약|벧전|벧후|요일|요이|요삼|유|계) \d+:\d+/;   // (마 10:23)
         nodes.forEach(function (t) {
+          if (t.parentNode.closest && t.parentNode.closest('.note, a')) return;
           var s = t.nodeValue, m, last = 0, frag = null;
           re.lastIndex = 0;
           while ((m = re.exec(s))) {
-            if (/다\)$/.test(m[0])) continue;
+            if (!(cite.test(m[0]) || bible.test(m[0])) || /다\)$/.test(m[0])) continue;
             frag = frag || document.createDocumentFragment();
             frag.appendChild(document.createTextNode(s.slice(last, m.index)));
             var sp = document.createElement('span'); sp.className = 'note'; sp.textContent = m[0];
