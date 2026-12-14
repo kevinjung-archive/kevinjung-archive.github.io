@@ -49,6 +49,26 @@
           t.parentNode.replaceChild(frag, t);
         });
       });
+      // 문장 옆에 붙은 출처 표기: (이레나이우스, 「이단 반박」 3권 3장 4절) 같은 괄호
+      document.querySelectorAll('.post-content p:not(.vp), .post-content li').forEach(function (p) {
+        var w = document.createTreeWalker(p, NodeFilter.SHOW_TEXT), nodes = [], n;
+        while ((n = w.nextNode())) nodes.push(n);
+        var re = /\((?:[가-힣·\s]+,\s)?「[^()]*?\)/g;
+        nodes.forEach(function (t) {
+          var s = t.nodeValue, m, last = 0, frag = null;
+          re.lastIndex = 0;
+          while ((m = re.exec(s))) {
+            if (/다\)$/.test(m[0])) continue;
+            frag = frag || document.createDocumentFragment();
+            frag.appendChild(document.createTextNode(s.slice(last, m.index)));
+            var sp = document.createElement('span'); sp.className = 'note'; sp.textContent = m[0];
+            frag.appendChild(sp); last = m.index + m[0].length;
+          }
+          if (!frag) return;
+          frag.appendChild(document.createTextNode(s.slice(last)));
+          t.parentNode.replaceChild(frag, t);
+        });
+      });
     </script>
     <script src="{{ '/assets/js/bibleref.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
     <script>
