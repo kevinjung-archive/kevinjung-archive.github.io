@@ -12,10 +12,7 @@
 
 ## 실린 문헌
 
-- 이그나티우스의 일곱 편지
-- 폴리카르포스의 서신과 순교(《빌립보인에게》, 《폴리카르포스의 순교》)
-
-전체 목록은 사이트의 [문헌 목록](https://kevinjung-archive.github.io/contents/)에 있습니다.
+지금까지 옮긴 문헌은 사이트의 [문헌 목록](https://kevinjung-archive.github.io/contents/)에서 볼 수 있습니다. 글을 올리면 목록이 자동으로 갱신됩니다.
 
 ## 번역 방법과 원칙
 
