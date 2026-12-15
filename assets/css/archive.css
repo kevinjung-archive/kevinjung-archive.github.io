@@ -167,7 +167,7 @@ strong { font-weight: 600; }
   .toc-open .doc-tree { display: block; }
   .toc-open, .toc-open body { overflow: hidden; }
   .doc-tree-posts li a { padding: 7px 0 7px 14px; }   /* 손가락으로 누르기 좋게 */
-  .post-title, .page-heading { font-size: 28px; }
+  .post-title, .page-heading { font-size: 36px; font-weight: 700; }
   .post-content { font-size: calc(18px * var(--fs)); line-height: 1.8; }
   .post-content h2 { font-size: calc(21px * var(--fs)); margin-top: 44px; }
   .post-content blockquote { font-size: calc(16px * var(--fs)); padding: 12px 14px; }
