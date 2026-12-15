@@ -325,6 +325,9 @@ strong { font-weight: 600; }
   display: flex; align-items: center; justify-content: center;
   padding: calc(20px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom));
   box-sizing: border-box;
+}
+.lb-bg {
+  position: absolute; inset: 0; z-index: -1;
   background: rgba(255,255,255,0.6);
   -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
 }

@@ -9,10 +9,10 @@
 
   var box = document.createElement('div');
   box.className = 'lb'; box.hidden = true;
-  box.innerHTML = '<button type="button" class="lb-x" aria-label="닫기"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg></button><div class="lb-fig"><img class="lb-img" alt=""><div class="lb-cap"></div><div class="lb-credit"></div></div>';
+  box.innerHTML = '<div class="lb-bg"></div><button type="button" class="lb-x" aria-label="닫기"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg></button><div class="lb-fig"><img class="lb-img" alt=""><div class="lb-cap"></div><div class="lb-credit"></div></div>';
   document.body.appendChild(box);
   var big = box.querySelector('.lb-img'), cap = box.querySelector('.lb-cap'),
-      credit = box.querySelector('.lb-credit'), xbtn = box.querySelector('.lb-x');
+      credit = box.querySelector('.lb-credit'), xbtn = box.querySelector('.lb-x'), bg = box.querySelector('.lb-bg');
   var current = null, busy = false;
 
   function flip(from, to) {   // 누른 그림 자리(from)에서 큰 그림 자리(to)로 옮기는 변형
@@ -20,6 +20,11 @@
     var dx = (from.left + from.width / 2) - (to.left + to.width / 2);
     var dy = (from.top + from.height / 2) - (to.top + to.height / 2);
     return 'translate(' + dx + 'px,' + dy + 'px) scale(' + s + ')';
+  }
+  function clipFor(from, to) {   // 본문에서 위아래를 잘라 보인 그림이면, 같은 부분만 보이도록 잘라서 시작한다
+    var s = from.width / to.width, visH = from.height / s, extra = Math.max(0, to.height - visH);
+    var top = extra * 0.3, bottom = extra * 0.7, rad = 24 / s;
+    return 'inset(' + top + 'px 0px ' + bottom + 'px 0px round ' + rad + 'px)';
   }
   function fade(el, a, b, delay) {   // 나타날 때는 끝나면 CSS에 맡기고, 사라질 때는 끝 상태를 붙든다
     return el.animate([{ opacity: a }, { opacity: b }], { duration: DUR * 0.7, delay: delay || 0, easing: 'ease', fill: b ? 'backwards' : 'forwards' });
@@ -43,13 +48,17 @@
     box.hidden = false; document.documentElement.classList.add('lb-open');
     if (reduce || !big.animate) return;
     busy = true;
-    box.style.opacity = '0';
+    bg.style.opacity = '0'; big.style.opacity = '0';
     var go = function () {
-      box.style.opacity = '';
+      bg.style.opacity = ''; big.style.opacity = '';
       var from = img.getBoundingClientRect(), to = big.getBoundingClientRect();
-      fade(box, 0, 1);
+      fade(bg, 0, 1);
       fade(cap, 0, 1, DUR * 0.45); fade(credit, 0, 1, DUR * 0.45); fade(xbtn, 0, 1, DUR * 0.45);
-      var a = big.animate([{ transform: flip(from, to), opacity: 0.6 }, { transform: 'none', opacity: 1 }], { duration: DUR, easing: EASE });
+      img.style.visibility = 'hidden';   // 본문의 그림은 잠시 숨겨 두 장이 겹쳐 보이지 않게
+      var a = big.animate([
+        { transform: flip(from, to), clipPath: clipFor(from, to) },
+        { transform: 'none', clipPath: 'inset(0px 0px 0px 0px round 24px)' }
+      ], { duration: DUR, easing: EASE });
       a.onfinish = a.oncancel = function () { busy = false; };
     };
     (big.decode ? big.decode() : Promise.resolve()).then(go, go);
@@ -59,15 +68,19 @@
     if (busy || box.hidden) return;
     resetZoom();
     var done = function () {
+      if (current) current.style.visibility = '';
       box.hidden = true; big.src = ''; document.documentElement.classList.remove('lb-open'); busy = false;
-      [box, cap, credit, xbtn].forEach(function (el) { el.getAnimations && el.getAnimations().forEach(function (an) { an.cancel(); }); });
+      [bg, cap, credit, xbtn].forEach(function (el) { el.getAnimations && el.getAnimations().forEach(function (an) { an.cancel(); }); });
     };
     if (reduce || !big.animate || !current) return done();
     busy = true;
     var from = current.getBoundingClientRect(), to = big.getBoundingClientRect();
     fade(cap, 1, 0); fade(credit, 1, 0); fade(xbtn, 1, 0);
-    fade(box, 1, 0, DUR * 0.25);
-    var a = big.animate([{ transform: 'none', opacity: 1 }, { transform: flip(from, to), opacity: 0.4 }], { duration: DUR * 0.85, easing: EASE, fill: 'forwards' });
+    fade(bg, 1, 0, DUR * 0.25);
+    var a = big.animate([
+      { transform: 'none', clipPath: 'inset(0px 0px 0px 0px round 24px)' },
+      { transform: flip(from, to), clipPath: clipFor(from, to) }
+    ], { duration: DUR * 0.85, easing: EASE, fill: 'forwards' });
     a.onfinish = a.oncancel = done;
   }
 
@@ -161,7 +174,7 @@
   box.addEventListener('click', function (e) {
     if (e.target.closest('.lb-credit a')) return;
     if (e.target === big) return;   // 그림 위의 탭·확대는 아래 손동작 처리에서 다룬다
-    if (e.target === box || e.target.closest('.lb-x') || e.target.closest('.lb-fig')) close();
+    if (e.target === box || e.target === bg || e.target.closest('.lb-x') || e.target.closest('.lb-fig')) close();
   });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
 })();
