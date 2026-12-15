@@ -4,7 +4,7 @@
   if (!imgs.length) return;
   var box = document.createElement('div');
   box.className = 'lb'; box.hidden = true;
-  box.innerHTML = '<div class="lb-top"><div class="lb-cap"></div><button type="button" class="lb-x" aria-label="닫기">✕</button></div><img class="lb-img" alt="">';
+  box.innerHTML = '<button type="button" class="lb-x" aria-label="닫기">✕</button><div class="lb-fig"><img class="lb-img" alt=""><div class="lb-cap"></div></div>';
   document.body.appendChild(box);
   var big = box.querySelector('.lb-img'), cap = box.querySelector('.lb-cap');
   function open(img) {
@@ -23,6 +23,6 @@
     img.classList.add('lb-zoom');
     img.addEventListener('click', function () { open(img); });
   });
-  box.addEventListener('click', function (e) { if (e.target === box || e.target.closest('.lb-x') || e.target === big) close(); });
+  box.addEventListener('click', function (e) { if (e.target === box || e.target.closest('.lb-x') || e.target.closest('.lb-fig')) close(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !box.hidden) close(); });
 })();
