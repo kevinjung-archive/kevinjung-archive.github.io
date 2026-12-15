@@ -313,3 +313,29 @@ strong { font-weight: 600; }
   content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   border-radius: inherit; background: rgba(255,255,255,0.7); mix-blend-mode: overlay;
 }
+
+/* 휴대폰 머리글: 사이트 이름 대신 경로 '윗문서 › 지금 문서' */
+.m-bar { display: none; }
+@media (max-width: 800px) {
+  .site-header { position: fixed; top: 0; left: 0; right: 0; min-height: 0; transition: transform 260ms ease; }
+  /* 글의 큰 제목이 화면에 보이는 동안에는 머리글을 숨긴다 */
+  .hdr-top .site-header { transform: translateY(-100%); }
+  .site-header .site-title { display: none; }
+  .site-header .wrapper { padding: 0 8px; }
+  .m-bar { display: flex; align-items: center; justify-content: center; position: relative; height: 48px; }
+  .m-bar { gap: 6px; padding: 0 12px; }
+  .m-crumb, .m-crumb:visited {
+    flex: 0 1 auto; min-width: 0; font-size: 14px; font-weight: 500; color: #6e6e73;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .m-crumb:hover { text-decoration: none; color: var(--ink); }
+  .m-sep { flex: none; font-size: 15px; color: #a1a1a6; }
+  .m-title {
+    flex: 0 0 auto; max-width: 62%; font-size: 16px; font-weight: 600; color: var(--ink);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  /* 아래로 스크롤하면 머리글과 아래 버튼들을 숨긴다. 위로 스크롤하거나 화면을 누르면 다시 나타난다 */
+  .fs-ctl, .toc-btn { transition: opacity 220ms ease, transform 220ms ease; }
+  .ui-hidden .site-header { transform: translateY(-100%); }
+  .ui-hidden .fs-ctl, .ui-hidden .toc-btn { opacity: 0; transform: translateY(16px); pointer-events: none; }
+}

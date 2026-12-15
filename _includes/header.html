@@ -1,0 +1,35 @@
+{%- comment -%}
+  머리글. PC: 사이트 이름 + 소개 링크.
+  휴대폰: 사이트 이름 대신 경로를 보여 준다. '윗문서 › 지금 문서'(윗문서는 회색, 누르면 그리로 간다).
+  휴대폰에서는 아래로 스크롤하면 숨고, 위로 스크롤하거나 화면을 누르면 나타난다(아래 버튼들과 함께).
+{%- endcomment -%}
+{%- assign back_url = nil -%}{%- assign back_label = nil -%}{%- assign short = page.title | default: site.title -%}
+{%- if page.collection == "posts" -%}
+  {%- assign cat = page.categories | first -%}
+  {%- assign author = site.data.authors | where: "name", cat | first -%}
+  {%- if page.in_series -%}
+    {%- for p in site.categories[cat] -%}{%- unless p.in_series -%}{%- assign intro = p -%}{%- endunless -%}{%- endfor -%}
+    {%- assign back_url = intro.url -%}
+    {%- assign back_label = author.label | default: intro.title -%}
+    {%- if author.prefix -%}{%- assign short = page.title | remove_first: author.prefix -%}{%- endif -%}
+  {%- else -%}
+    {%- assign back_url = "/contents/" -%}{%- assign back_label = "문헌 목록" -%}
+  {%- endif -%}
+{%- elsif page.url != "/" -%}
+  {%- assign back_url = "/" -%}{%- assign back_label = "처음" -%}
+{%- endif -%}
+<header class="site-header" role="banner">
+  <div class="wrapper">
+    <a class="site-title" rel="author" href="{{ '/' | relative_url }}">{{ site.title | escape }}</a>
+    <nav class="site-nav">
+      {%- for path in site.header_pages -%}
+        {%- assign my_page = site.pages | where: "path", path | first -%}
+        {%- if my_page.title -%}<a class="page-link" href="{{ my_page.url | relative_url }}">{{ my_page.title | escape }}</a>{%- endif -%}
+      {%- endfor -%}
+    </nav>
+    <div class="m-bar">
+      {%- if back_url -%}<a class="m-crumb" href="{{ back_url | relative_url }}">{{ back_label }}</a><span class="m-sep" aria-hidden="true">›</span>{%- endif -%}
+      <span class="m-title">{{ short }}</span>
+    </div>
+  </div>
+</header>

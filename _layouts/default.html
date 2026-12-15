@@ -91,6 +91,35 @@
           });
         });
       })();
+      // 휴대폰: 아래로 스크롤하면 머리글과 아래 버튼을 숨기고, 위로 스크롤하거나 화면을 누르면 보인다.
+      // 머리글은 글의 큰 제목이 화면에서 사라진 뒤에만 나온다
+      (function () {
+        var root = document.documentElement, mq = window.matchMedia('(max-width: 800px)');
+        var lastY = window.scrollY, acc = 0, tipOpen = false, heading = document.querySelector('.post-title, .page-heading');
+        function top() { root.classList.toggle('hdr-top', !!heading && heading.getBoundingClientRect().bottom > 0); }
+        top(); window.addEventListener('resize', top);
+        function show() { root.classList.remove('ui-hidden'); }
+        function hide() { if (!root.classList.contains('toc-open')) root.classList.add('ui-hidden'); }
+        window.addEventListener('scroll', function () {
+          var y = window.scrollY, d = y - lastY; lastY = y;
+          top();
+          if (!mq.matches) { show(); return; }
+          if (y < 60 || y + window.innerHeight >= document.documentElement.scrollHeight - 40) { show(); acc = 0; return; }
+          if ((d > 0) !== (acc > 0)) acc = 0;
+          acc += d;
+          if (acc > 24) hide(); else if (acc < -24) show();
+        }, { passive: true });
+        // 성경 말풍선이 떠 있을 때 누른 것은 말풍선을 닫는 것으로만 친다
+        document.addEventListener('click', function () {
+          var t = document.querySelector('.ref-tip'); tipOpen = !!(t && t.style.display === 'flex');
+        }, true);
+        document.addEventListener('click', function (e) {
+          if (!mq.matches || tipOpen) return;
+          if (e.target.closest('a, button, input, summary, .doc-tree, .toc-backdrop, .ref-tip, .site-header, .fs-ctl')) return;
+          if (String(window.getSelection ? window.getSelection() : '').length) return;
+          root.classList.toggle('ui-hidden');
+        });
+      })();
       // 휴대폰: 왼쪽 아래 '목차' 버튼을 누르면 목차가 아래에서 올라온다
       (function () {
         var tree = document.querySelector('.doc-tree'), btn = document.querySelector('.toc-btn'),
