@@ -303,17 +303,9 @@ strong { font-weight: 600; }
 }
 .post-works a:hover { color: var(--ember); text-decoration: none; }
 
-/* 떠 있는 버튼과 휴대폰 목차 시트: 반투명 바탕 + 배경 흐림 */
+/* 떠 있는 버튼(목차·글자 크기): 반투명 바탕 + 배경 흐림 */
 .fs-ctl, .toc-btn {
-  background: rgba(255,255,255,0.55) !important;
-  -webkit-backdrop-filter: saturate(180%) blur(16px); backdrop-filter: saturate(180%) blur(16px);
+  background: rgba(255,255,255,0.5) !important;
+  -webkit-backdrop-filter: saturate(180%) blur(24px) !important; backdrop-filter: saturate(180%) blur(24px) !important;
   border-color: rgba(0,0,0,0.08) !important;
-}
-@media (max-width: 800px) {
-  .doc-tree {
-    background: rgba(255,255,255,0.72);
-    -webkit-backdrop-filter: saturate(180%) blur(28px); backdrop-filter: saturate(180%) blur(28px);
-  }
-  .toc-sheet-head { background: rgba(255,255,255,0.55); }
-  .toc-backdrop { background: rgba(0,0,0,0.12); }
 }
