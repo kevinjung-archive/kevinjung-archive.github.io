@@ -309,3 +309,34 @@ strong { font-weight: 600; }
   -webkit-backdrop-filter: saturate(180%) blur(8px) !important; backdrop-filter: saturate(180%) blur(8px) !important;
   border-color: rgba(0,0,0,0.08) !important;
 }
+
+/* 휴대폰: 본문 그림은 본문 폭에 맞추고, 높이는 화면 절반 안으로 잘라 보여 준다 */
+@media (max-width: 800px) {
+  .post-content figure img,
+  .post-content figure.portrait img {
+    width: 100%; max-width: 100%; max-height: 50vh; object-fit: cover; object-position: 50% 30%;
+  }
+}
+.post-content img.lb-zoom { cursor: zoom-in; }
+
+/* 그림 크게 보기 */
+.lb {
+  position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column;
+  background: rgba(0,0,0,0.45);
+  -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+}
+.lb[hidden] { display: none; }
+.lb-top {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: calc(14px + env(safe-area-inset-top)) 16px 12px 20px;
+}
+.lb-cap { flex: 1; color: #fff; font-size: 15px; line-height: 1.55; }
+.lb-x {
+  flex: none; width: 40px; height: 40px; border: 0; border-radius: 999px; cursor: pointer;
+  background: rgba(255,255,255,0.18); color: #fff; font-size: 18px; line-height: 1;
+}
+.lb-img {
+  flex: 1; min-height: 0; width: 100%; object-fit: contain;
+  padding: 0 0 calc(16px + env(safe-area-inset-bottom)); box-sizing: border-box;
+}
+.lb-open, .lb-open body { overflow: hidden; }
