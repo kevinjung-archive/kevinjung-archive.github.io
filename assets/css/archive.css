@@ -343,5 +343,12 @@ strong { font-weight: 600; }
 /* 제목 위 '← 저자 소개 글' 링크 */
 .post-up { margin: 0 0 14px; font-size: 16px; }
 @media (max-width: 800px) {
-  .page-content { padding-top: 40px; }   /* 머리글이 화면 위에 떠 있으므로 제목 위에 여백 */
+  .page-content { padding-top: 16px; }
+  .post-up { margin: 0; }
+  /* 휴대폰: 제목과 날짜를 화면 높이 절반쯤 되는 공간의 가운데에 두어 넉넉히 보여 준다 */
+  .post-header {
+    display: flex; flex-direction: column; justify-content: center;
+    min-height: 50vh; min-height: 50svh; margin-bottom: 0;
+  }
+  .post-header .post-title { margin-bottom: 10px; }
 }
