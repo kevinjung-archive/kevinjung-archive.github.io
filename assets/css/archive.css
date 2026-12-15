@@ -349,3 +349,8 @@ strong { font-weight: 600; }
   -webkit-backdrop-filter: saturate(180%) blur(8px); backdrop-filter: saturate(180%) blur(8px);
 }
 .lb-open, .lb-open body { overflow: hidden; }
+.lb-cap, .lb-credit { transition: opacity 200ms ease; }
+.lb-zoomed .lb-cap, .lb-zoomed .lb-credit { opacity: 0; pointer-events: none; }
+.lb-zoomed .lb-img { border-radius: 0; }
+.lb-img { cursor: zoom-in; }
+.lb-zoomed .lb-img { cursor: grab; }

@@ -21,8 +21,8 @@
     var dy = (from.top + from.height / 2) - (to.top + to.height / 2);
     return 'translate(' + dx + 'px,' + dy + 'px) scale(' + s + ')';
   }
-  function fade(el, a, b, delay) {
-    return el.animate([{ opacity: a }, { opacity: b }], { duration: DUR * 0.7, delay: delay || 0, easing: 'ease', fill: 'both' });
+  function fade(el, a, b, delay) {   // 나타날 때는 끝나면 CSS에 맡기고, 사라질 때는 끝 상태를 붙든다
+    return el.animate([{ opacity: a }, { opacity: b }], { duration: DUR * 0.7, delay: delay || 0, easing: 'ease', fill: b ? 'backwards' : 'forwards' });
   }
 
   function open(img) {
@@ -57,6 +57,7 @@
 
   function close() {
     if (busy || box.hidden) return;
+    resetZoom();
     var done = function () {
       box.hidden = true; big.src = ''; document.documentElement.classList.remove('lb-open'); busy = false;
       [box, cap, credit, xbtn].forEach(function (el) { el.getAnimations && el.getAnimations().forEach(function (an) { an.cancel(); }); });
@@ -70,23 +71,96 @@
     a.onfinish = a.oncancel = done;
   }
 
-  // 크게 봐도 달라지는 게 없는 그림(잘리지 않았고 크기도 거의 같은 그림)은 누를 수 없게 둔다
-  function worth(img) {
-    var r = img.getBoundingClientRect(), nw = img.naturalWidth, nh = img.naturalHeight;
-    if (!nw || !nh || !r.width) return false;
-    var cropped = (nh / nw) > (r.height / r.width) * 1.03;
-    var bigW = Math.min(nw, window.innerWidth - 40, window.innerHeight * 0.78 * nw / nh);
-    return cropped || bigW > r.width * 1.15;
+
+  // ---- 확대·축소와 이동: 두 손가락 벌리기, 두 번 탭, 마우스 휠, 끌기 ----
+  var zs = 1, tx = 0, ty = 0, pts = new Map(), start = null, moved = false, lastTap = 0, tapTimer = null;
+  var MAX = 5;
+  function apply(anim) {
+    big.style.transition = anim ? 'transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1)' : 'none';
+    big.style.transform = (zs === 1 && !tx && !ty) ? '' : 'translate(' + tx + 'px,' + ty + 'px) scale(' + zs + ')';
+    box.classList.toggle('lb-zoomed', zs > 1.01);
   }
-  function mark() { imgs.forEach(function (img) { img.classList.toggle('lb-zoom', worth(img)); }); }
-  imgs.forEach(function (img) {
-    if (!img.complete) img.addEventListener('load', mark);
-    img.addEventListener('click', function () { if (img.classList.contains('lb-zoom')) open(img); });
+  function resetZoom() { zs = 1; tx = ty = 0; big.style.transition = 'none'; big.style.transform = ''; box.classList.remove('lb-zoomed'); }
+  function base() {   // 확대하지 않았을 때 그림의 자리(가운데)와 크기. 변형의 영향을 받지 않는 배치 값으로 잰다
+    var w = big.offsetWidth, h = big.offsetHeight, op = big.offsetParent || box, r = op.getBoundingClientRect();
+    return { cx: r.left + big.offsetLeft + w / 2, cy: r.top + big.offsetTop + h / 2, w: w, h: h };
+  }
+  function clamp() {   // 그림이 화면보다 크면 가장자리가 화면 안으로 들어오지 않게, 작으면 제자리에
+    if (zs <= 1) { tx = ty = 0; return; }
+    var b = base(), W = window.innerWidth, H = window.innerHeight, sw = b.w * zs, sh = b.h * zs;
+    tx = sw > W ? Math.max(W - sw / 2 - b.cx, Math.min(sw / 2 - b.cx, tx)) : 0;
+    ty = sh > H ? Math.max(H - sh / 2 - b.cy, Math.min(sh / 2 - b.cy, ty)) : 0;
+  }
+  function zoomAt(px, py, ns, anim) {   // 화면의 (px, py) 지점을 붙든 채로 배율을 ns로
+    ns = Math.max(1, Math.min(MAX, ns));
+    var b = base();
+    var ux = (px - b.cx - tx) / zs, uy = (py - b.cy - ty) / zs;
+    zs = ns; tx = px - b.cx - ux * zs; ty = py - b.cy - uy * zs;
+    clamp(); apply(anim);
+  }
+  big.style.touchAction = 'none';
+  big.addEventListener('pointerdown', function (e) {
+    if (busy) return;
+    try { big.setPointerCapture(e.pointerId); } catch (err) {}
+    pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    moved = false;
+    if (pts.size === 2) {
+      var a = Array.from(pts.values());
+      start = { d: Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y), s: zs, mx: (a[0].x + a[1].x) / 2, my: (a[0].y + a[1].y) / 2, tx: tx, ty: ty };
+    } else {
+      start = { x: e.clientX, y: e.clientY, tx: tx, ty: ty };
+    }
   });
-  mark();
-  window.addEventListener('resize', mark);
+  big.addEventListener('pointermove', function (e) {
+    if (!pts.has(e.pointerId)) return;
+    pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pts.size === 2 && start && start.d) {
+      var a = Array.from(pts.values());
+      var d = Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y);
+      var mx = (a[0].x + a[1].x) / 2, my = (a[0].y + a[1].y) / 2;
+      tx = start.tx + (mx - start.mx); ty = start.ty + (my - start.my);
+      zoomAt(mx, my, start.s * d / start.d, false);
+      moved = true;
+    } else if (pts.size === 1 && start && start.x !== undefined) {
+      var dx = e.clientX - start.x, dy = e.clientY - start.y;
+      if (Math.abs(dx) + Math.abs(dy) > 6) moved = true;
+      if (zs > 1) { tx = start.tx + dx; ty = start.ty + dy; clamp(); apply(false); }
+    }
+  });
+  function up(e) {
+    if (!pts.has(e.pointerId)) return;
+    pts.delete(e.pointerId);
+    if (pts.size === 1) {   // 두 손가락 중 하나를 떼면 남은 손가락으로 이어서 끈다
+      var p = Array.from(pts.values())[0];
+      start = { x: p.x, y: p.y, tx: tx, ty: ty }; return;
+    }
+    if (pts.size) return;
+    if (zs < 1.05) { resetZoom(); }
+    if (moved || e.type === 'pointercancel') return;
+    var now = Date.now();
+    if (now - lastTap < 300) {   // 두 번 탭: 2.5배로 확대하거나 원래대로
+      clearTimeout(tapTimer); lastTap = 0;
+      if (zs > 1.01) { zs = 1; tx = ty = 0; apply(true); } else zoomAt(e.clientX, e.clientY, 2.5, true);
+    } else {
+      lastTap = now;
+      tapTimer = setTimeout(function () { if (zs <= 1.01) close(); }, 300);   // 한 번 탭: 확대 안 한 상태면 닫기
+    }
+  }
+  big.addEventListener('pointerup', up);
+  big.addEventListener('pointercancel', up);
+  box.addEventListener('wheel', function (e) {
+    if (box.hidden) return;
+    e.preventDefault();
+    zoomAt(e.clientX, e.clientY, zs * Math.exp(-e.deltaY * 0.002), false);
+  }, { passive: false });
+
+  imgs.forEach(function (img) {
+    img.classList.add('lb-zoom');
+    img.addEventListener('click', function () { open(img); });
+  });
   box.addEventListener('click', function (e) {
     if (e.target.closest('.lb-credit a')) return;
+    if (e.target === big) return;   // 그림 위의 탭·확대는 아래 손동작 처리에서 다룬다
     if (e.target === box || e.target.closest('.lb-x') || e.target.closest('.lb-fig')) close();
   });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
