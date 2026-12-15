@@ -70,10 +70,21 @@
     a.onfinish = a.oncancel = done;
   }
 
+  // 크게 봐도 달라지는 게 없는 그림(잘리지 않았고 크기도 거의 같은 그림)은 누를 수 없게 둔다
+  function worth(img) {
+    var r = img.getBoundingClientRect(), nw = img.naturalWidth, nh = img.naturalHeight;
+    if (!nw || !nh || !r.width) return false;
+    var cropped = (nh / nw) > (r.height / r.width) * 1.03;
+    var bigW = Math.min(nw, window.innerWidth - 40, window.innerHeight * 0.78 * nw / nh);
+    return cropped || bigW > r.width * 1.15;
+  }
+  function mark() { imgs.forEach(function (img) { img.classList.toggle('lb-zoom', worth(img)); }); }
   imgs.forEach(function (img) {
-    img.classList.add('lb-zoom');
-    img.addEventListener('click', function () { open(img); });
+    if (!img.complete) img.addEventListener('load', mark);
+    img.addEventListener('click', function () { if (img.classList.contains('lb-zoom')) open(img); });
   });
+  mark();
+  window.addEventListener('resize', mark);
   box.addEventListener('click', function (e) {
     if (e.target.closest('.lb-credit a')) return;
     if (e.target === box || e.target.closest('.lb-x') || e.target.closest('.lb-fig')) close();
