@@ -72,7 +72,7 @@
     var done = function () {
       if (current) current.style.visibility = '';
       box.hidden = true; big.src = ''; document.documentElement.classList.remove('lb-open'); busy = false;
-      [bg, cap, credit, xbtn].forEach(function (el) { el.getAnimations && el.getAnimations().forEach(function (an) { an.cancel(); }); });
+      [bg, big, cap, credit, xbtn].forEach(function (el) { el.getAnimations && el.getAnimations().forEach(function (an) { an.cancel(); }); });
     };
     if (reduce || !big.animate || !current) return done();
     busy = true;
