@@ -11,4 +11,3 @@ header_pages:
 
 exclude:
   - README.md
-  - tools
