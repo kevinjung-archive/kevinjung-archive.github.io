@@ -345,12 +345,14 @@ strong { font-weight: 600; }
 @media (max-width: 800px) {
   .page-content { padding-top: 16px; }
   .post-up { margin: 0; }
-  /* 휴대폰: 제목과 날짜를 화면 높이 절반쯤 되는 공간의 가운데에 두어 넉넉히 보여 준다 */
-  .post-header {
+  /* 휴대폰 글(편지·소개 글): 제목과 날짜를 화면 높이 절반쯤 되는 공간의 가운데에 두어 넉넉히 보여 준다 */
+  .h-entry .post-header {
     display: flex; flex-direction: column; justify-content: center;
     min-height: 50vh; min-height: 50svh; margin-bottom: 0;
   }
-  .post-header .post-title { margin-bottom: 10px; }
+  .h-entry .post-header .post-title { margin-bottom: 10px; }
+  /* '소개', '문헌 목록' 같은 페이지는 제목 구역을 크게 잡지 않는다 */
+  .post:not(.h-entry) .post-header { margin: 24px 0 28px; }
 }
 
 /* 문단 첫머리의 굵은 제목은 한 줄로 따로 */
