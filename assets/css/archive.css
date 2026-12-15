@@ -309,3 +309,12 @@ strong { font-weight: 600; }
   -webkit-backdrop-filter: saturate(180%) blur(8px) !important; backdrop-filter: saturate(180%) blur(8px) !important;
   border-color: rgba(0,0,0,0.08) !important;
 }
+/* 휴대폰 목차 시트: 반투명 바탕 + 배경 흐림 (시험 적용) */
+@media (max-width: 800px) {
+  .doc-tree {
+    background: rgba(255,255,255,0.72);
+    -webkit-backdrop-filter: saturate(180%) blur(12px); backdrop-filter: saturate(180%) blur(12px);
+  }
+  .toc-sheet-head { background: rgba(255,255,255,0.6); }
+  .toc-backdrop { background: rgba(0,0,0,0.12); }
+}
