@@ -339,3 +339,9 @@ strong { font-weight: 600; }
   .ui-hidden .site-header { transform: translateY(-100%); }
   .ui-hidden .fs-ctl, .ui-hidden .toc-btn { opacity: 0; transform: translateY(16px); pointer-events: none; }
 }
+
+/* 제목 위 '← 저자 소개 글' 링크 */
+.post-up { margin: 0 0 14px; font-size: 16px; }
+@media (max-width: 800px) {
+  .page-content { padding-top: 40px; }   /* 머리글이 화면 위에 떠 있으므로 제목 위에 여백 */
+}

@@ -6,6 +6,8 @@ timezone: Asia/Seoul
 theme: minima
 permalink: /:categories/:title/
 show_excerpts: true
+minima:
+  date_format: "%Y년 %-m월 %-d일"
 header_pages:
   - about.md
 

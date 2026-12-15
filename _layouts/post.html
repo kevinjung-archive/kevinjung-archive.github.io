@@ -1,0 +1,30 @@
+---
+layout: default
+---
+{%- comment -%}
+  minima의 글 틀에, 연작 글(in_series)이면 제목 위에 '← 저자 소개 글' 링크를 붙였다.
+{%- endcomment -%}
+{%- if page.in_series -%}
+  {%- assign cat = page.categories | first -%}
+  {%- assign author = site.data.authors | where: "name", cat | first -%}
+  {%- for p in site.categories[cat] -%}{%- unless p.in_series -%}{%- assign intro = p -%}{%- endunless -%}{%- endfor -%}
+{%- endif -%}
+<article class="post h-entry" itemscope itemtype="http://schema.org/BlogPosting">
+  {%- if intro -%}
+  <p class="post-up"><a href="{{ intro.url | relative_url }}">← {{ author.label | default: intro.title }}</a></p>
+  {%- endif -%}
+  <header class="post-header">
+    <h1 class="post-title p-name" itemprop="name headline">{{ page.title | escape }}</h1>
+    <p class="post-meta">
+      <time class="dt-published" datetime="{{ page.date | date_to_xmlschema }}" itemprop="datePublished">
+        {%- assign date_format = site.minima.date_format | default: "%b %-d, %Y" -%}
+        {{ page.date | date: date_format }}
+      </time>
+      {%- if page.author -%} • <span itemprop="author" itemscope itemtype="http://schema.org/Person"><span class="p-author h-card" itemprop="name">{{ page.author }}</span></span>{%- endif -%}
+    </p>
+  </header>
+  <div class="post-content e-content" itemprop="articleBody">
+    {{ content }}
+  </div>
+  <a class="u-url" href="{{ page.url | relative_url }}" hidden></a>
+</article>
