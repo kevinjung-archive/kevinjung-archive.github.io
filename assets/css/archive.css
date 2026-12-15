@@ -303,9 +303,13 @@ strong { font-weight: 600; }
 }
 .post-works a:hover { color: var(--ember); text-decoration: none; }
 
-/* 떠 있는 버튼(목차·글자 크기): 반투명 바탕 + 배경 흐림 */
+/* 떠 있는 버튼(목차·글자 크기): 배경 흐림 + 바탕에만 오버레이 블렌딩(글자·아이콘은 그대로) */
 .fs-ctl, .toc-btn {
-  background: rgba(255,255,255,0.45) !important;
+  background: transparent !important;
   -webkit-backdrop-filter: saturate(180%) blur(8px) !important; backdrop-filter: saturate(180%) blur(8px) !important;
   border-color: rgba(0,0,0,0.08) !important;
+}
+.fs-ctl::before, .toc-btn::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  border-radius: inherit; background: rgba(255,255,255,0.7); mix-blend-mode: overlay;
 }
