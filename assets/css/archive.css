@@ -352,3 +352,6 @@ strong { font-weight: 600; }
   }
   .post-header .post-title { margin-bottom: 10px; }
 }
+
+/* 문단 첫머리의 굵은 제목은 한 줄로 따로 */
+.post-content .lead-label { display: block; margin-bottom: 4px; }

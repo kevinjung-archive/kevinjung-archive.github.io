@@ -91,6 +91,15 @@
           });
         });
       })();
+      // 문단 첫머리의 굵은 제목('저자.', '배경 설명과 주요 내용 요약:')은 끝 문장부호를 떼고 한 줄로 따로 세운다
+      document.querySelectorAll('.post-content p > strong:first-child').forEach(function (b) {
+        var p = b.parentNode, first = p.firstChild;
+        if (first !== b && !(first.nodeType === 3 && !first.nodeValue.trim() && first.nextSibling === b)) return;
+        var t = b.textContent, m = t.match(/^(.+?)\s*[.:：]$/);
+        if (!m) return;
+        b.textContent = m[1]; b.classList.add('lead-label');
+        var n = b.nextSibling; if (n && n.nodeType === 3) n.nodeValue = n.nodeValue.replace(/^\s+/, '');
+      });
       // 휴대폰: 아래로 스크롤하면 머리글과 아래 버튼을 숨기고, 위로 스크롤하거나 화면을 누르면 보인다.
       // 머리글은 글의 큰 제목이 화면에서 사라진 뒤에만 나온다
       (function () {
