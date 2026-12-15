@@ -311,9 +311,9 @@ strong { font-weight: 600; }
 }
 @media (max-width: 800px) {
   .doc-tree {
-    background: rgba(245,245,247,0.72);
+    background: rgba(255,255,255,0.72);
     -webkit-backdrop-filter: saturate(180%) blur(28px); backdrop-filter: saturate(180%) blur(28px);
   }
-  .toc-sheet-head { background: rgba(245,245,247,0.6); }
+  .toc-sheet-head { background: rgba(255,255,255,0.55); }
   .toc-backdrop { background: rgba(0,0,0,0.12); }
 }
