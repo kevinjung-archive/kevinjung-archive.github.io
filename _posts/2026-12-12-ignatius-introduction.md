@@ -20,14 +20,14 @@ summary: "2세기 초 안디옥의 감독 이그나티우스가 로마의 맹수
 <figure class="wide map">
   <picture>
     <source media="(max-width: 800px)" srcset="{{ '/assets/images/ignatius-route-mobile-1.png' | relative_url }}">
-    <img src="{{ '/assets/images/ignatius-route-desktop.png' | relative_url }}" alt="안디옥에서 서머나와 드로아를 거쳐 로마로 가는 이그나티우스의 호송 경로 지도">
+    <img src="{{ '/assets/images/ignatius-route-desktop.png' | relative_url }}" data-full="{{ '/assets/images/ignatius-route-desktop-hd.jpg' | relative_url }}" alt="안디옥에서 서머나와 드로아를 거쳐 로마로 가는 이그나티우스의 호송 경로 지도">
   </picture>
   <figcaption>안디옥에서 로마까지의 호송 경로. 실선은 편지에서 확인되는 구간이고, 점선은 추정 경로다.
     <span class="credit">지도 바탕: Natural Earth(퍼블릭 도메인)</span>
   </figcaption>
 </figure>
 <figure class="wide map mobile-only">
-  <img src="{{ '/assets/images/ignatius-route-mobile-2.png' | relative_url }}" alt="서머나 주변 확대 지도. 에베소, 마그네시아, 트랄레스의 대표들이 서머나로 찾아왔다">
+  <img src="{{ '/assets/images/ignatius-route-mobile-2.png' | relative_url }}" data-full="{{ '/assets/images/ignatius-route-mobile-2-hd.jpg' | relative_url }}" alt="서머나 주변 확대 지도. 에베소, 마그네시아, 트랄레스의 대표들이 서머나로 찾아왔다">
   <figcaption>서머나 주변 확대. 에베소·마그네시아·트랄레스 교회의 대표들이 서머나로 찾아와 이그나티우스를 만났다.</figcaption>
 </figure>
 

@@ -26,8 +26,8 @@
     var top = extra * 0.3, bottom = extra * 0.7, rad = 24 / s;
     return 'inset(' + top + 'px 0px ' + bottom + 'px 0px round ' + rad + 'px)';
   }
-  function fade(el, a, b, delay) {   // 나타날 때는 끝나면 CSS에 맡기고, 사라질 때는 끝 상태를 붙든다
-    return el.animate([{ opacity: a }, { opacity: b }], { duration: DUR * 0.7, delay: delay || 0, easing: 'ease', fill: b ? 'backwards' : 'forwards' });
+  function fade(el, a, b, delay, dur) {   // 나타날 때는 끝나면 CSS에 맡기고, 사라질 때는 끝 상태를 붙든다
+    return el.animate([{ opacity: a }, { opacity: b }], { duration: dur || DUR * 0.7, delay: delay || 0, easing: 'ease', fill: b ? 'backwards' : 'forwards' });
   }
 
   function open(img) {
@@ -37,6 +37,8 @@
     var src = img.currentSrc || img.src;
     var wide = pic && pic.querySelector('img');   // 지도처럼 화면 크기별 그림이 있으면 큰 그림을 쓴다
     if (wide && wide.getAttribute('src')) src = wide.getAttribute('src');
+    if (wide && wide.dataset.full) src = wide.dataset.full;   // 확대용 고해상도 그림이 따로 있으면 그것을 쓴다
+    else if (img.dataset.full) src = img.dataset.full;
     big.src = src; big.alt = img.alt || '';
     cap.textContent = ''; credit.innerHTML = '';
     var fc = fig && fig.querySelector('figcaption');
@@ -52,7 +54,7 @@
     var go = function () {
       bg.style.opacity = ''; big.style.opacity = '';
       var from = img.getBoundingClientRect(), to = big.getBoundingClientRect();
-      fade(bg, 0, 1);
+      fade(bg, 0, 1, 0, 160);   // 그림이 움직이기 전에 뒤 화면부터 빠르게 흐린다
       fade(cap, 0, 1, DUR * 0.45); fade(credit, 0, 1, DUR * 0.45); fade(xbtn, 0, 1, DUR * 0.45);
       img.style.visibility = 'hidden';   // 본문의 그림은 잠시 숨겨 두 장이 겹쳐 보이지 않게
       var a = big.animate([
