@@ -29,6 +29,9 @@ summary: "서머나의 감독 폴리카르포스가 빌립보 교회에 보낸 �
 1. [「빌립보인에게」]({% post_url 2026-12-13-polycarp-philippians %})
 2. [「폴리카르포스의 순교」]({% post_url 2026-12-13-polycarp-martyrdom %})
 
+
+<!--nav-->
+
 ---
 
 **그리스어·라틴어 본문**: Kirsopp Lake 편, *The Apostolic Fathers* (Loeb Classical Library, 1912). 그리스어가 전하지 않는 10~12장, 13장 2절 끝 문장, 14장은 같은 판에 실린 라틴어 역본에서 옮김. 디지털 교정본은 James Tauber·Seumas Macdonald, *[Open Apostolic Fathers](https://github.com/jtauber/apostolic-fathers)* (2019, CC BY-SA 4.0)를 사용함.

@@ -3,7 +3,33 @@ layout: default
 ---
 {%- comment -%}
   minima의 글 틀에, 연작 글(in_series)이면 제목 위에 '← 저자 소개 글' 링크를 붙였다.
+  _data/authors.yml에 있는 묶음의 글(소개 글 포함)에는 끝에 '다음 →', '← 이전' 링크를
+  날짜 순서대로 자동으로 붙인다. 본문에 <!--nav--> 가 있으면 그 자리에, 없으면 본문 끝에 넣는다.
 {%- endcomment -%}
+{%- assign navcat = page.categories | first -%}
+{%- assign navauthor = site.data.authors | where: "name", navcat | first -%}
+{%- assign prev = false -%}{%- assign next = false -%}
+{%- if navauthor -%}
+  {%- assign series = site.categories[navcat] | sort: "date" -%}
+  {%- for p in series -%}
+    {%- if p.url == page.url -%}
+      {%- unless forloop.first -%}{%- assign pi = forloop.index0 | minus: 1 -%}{%- assign prev = series[pi] -%}{%- endunless -%}
+      {%- unless forloop.last -%}{%- assign ni = forloop.index0 | plus: 1 -%}{%- assign next = series[ni] -%}{%- endunless -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endif -%}
+{%- capture postnav -%}
+{%- if prev or next -%}
+<nav class="post-nav" aria-label="앞뒤 글">
+  {%- if next -%}
+  <a class="post-nav-next" href="{{ next.url | relative_url }}">다음: {% if next.in_series %}{{ next.title | remove_first: navauthor.prefix }}{% else %}{{ navauthor.label }}{% endif %} →</a>
+  {%- endif -%}
+  {%- if prev -%}
+  <a class="post-nav-prev" href="{{ prev.url | relative_url }}">← 이전: {% if prev.in_series %}{{ prev.title | remove_first: navauthor.prefix }}{% else %}{{ navauthor.label }}{% endif %}</a>
+  {%- endif -%}
+</nav>
+{%- endif -%}
+{%- endcapture -%}
 {%- if page.in_series -%}
   {%- assign cat = page.categories | first -%}
   {%- assign author = site.data.authors | where: "name", cat | first -%}
@@ -24,7 +50,11 @@ layout: default
     </p>
   </header>
   <div class="post-content e-content" itemprop="articleBody">
-    {{ content }}
+    {%- if content contains "<!--nav-->" -%}
+    {{ content | replace: "<!--nav-->", postnav }}
+    {%- else -%}
+    {{ content }}{{ postnav }}
+    {%- endif -%}
   </div>
   <a class="u-url" href="{{ page.url | relative_url }}" hidden></a>
 </article>

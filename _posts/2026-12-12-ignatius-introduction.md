@@ -48,6 +48,9 @@ summary: "2세기 초 안디옥의 감독 이그나티우스가 로마의 맹수
 6. [「서머나인에게」]({% post_url 2026-12-12-ignatius-smyrnaeans %})
 7. [「폴리카르포스에게」]({% post_url 2026-12-12-ignatius-polycarp %})
 
+
+<!--nav-->
+
 ---
 
 **그리스어 본문**: Kirsopp Lake 편, *The Apostolic Fathers* (Loeb Classical Library, 1912). 디지털 교정본은 James Tauber·Seumas Macdonald, *[Open Apostolic Fathers](https://github.com/jtauber/apostolic-fathers)* (2019, CC BY-SA 4.0)를 사용함.

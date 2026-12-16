@@ -31,6 +31,8 @@ summary: "2세기 중엽 로마의 기독교 철학자 유스티누스가 황제
 
 23장부터는 번역을 마치는 대로 이어서 올립니다.
 
+<!--nav-->
+
 ---
 
 **그리스어 본문**: Gerhard Rauschen 편, *S. Iustini Apologiae Duae* (Florilegium Patristicum 2, Bonn: P. Hanstein, 1911). 디지털 본문은 Open Greek and Latin, *[First1KGreek](https://github.com/OpenGreekAndLatin/First1KGreek)* (CC BY-SA 4.0)를 사용함.

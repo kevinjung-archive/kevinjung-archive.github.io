@@ -154,7 +154,7 @@ in_series: true
 
 > **참고**: 14장은 라틴어 역본으로만 전한다.
 
-[← 폴리카르포스의 서신과 순교]({% post_url 2026-12-13-polycarp-introduction %})
+<!--nav-->
 
 ---
 
