@@ -16,7 +16,7 @@
         {% endfor %}
         <li>
           <details class="doc-tree-group"{% if in_group %} open{% endif %}>
-            <summary>{% if intro %}<a href="{{ intro.url | relative_url }}"{% if intro.url == page.url %} class="current"{% endif %}>{{ author.label | default: intro.title }}</a>{% else %}{{ author.label | default: author.name }}{% endif %}</summary>
+            <summary>{% if intro %}<a href="{{ intro.url | relative_url }}"{% if intro.url == page.url %} class="current"{% endif %}>{{ author.label | default: intro.title }}</a>{% else %}{{ author.label | default: author.name }}{% endif %}{% if author.era %} <span class="doc-tree-era">({{ author.era }})</span>{% endif %}</summary>
             <ul class="doc-tree-posts">
               {% for p in author_posts %}
                 {% if p.in_series %}

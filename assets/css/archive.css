@@ -82,12 +82,12 @@ strong { font-weight: 600; }
 }
 .doc-tree .doc-tree-root > li { margin: 2px 0; }
 .doc-tree-group > summary {
-  cursor: pointer; padding: 6px 0; font-weight: 600; color: var(--ink);
+  cursor: pointer; padding: 6px 0 6px 14px; position: relative; font-weight: 600; color: var(--ink);
   list-style: none;
 }
 .doc-tree-group > summary::-webkit-details-marker { display: none; }
 .doc-tree-group > summary::before {
-  content: "›"; display: inline-block; width: 14px; color: var(--ash);
+  content: "›"; position: absolute; left: 0; top: 6px; width: 14px; color: var(--ash);
   transition: transform .15s;
 }
 .doc-tree-group[open] > summary::before { transform: rotate(90deg); }
@@ -369,3 +369,6 @@ strong { font-weight: 600; }
   .post-nav-prev { grid-column: 1; grid-row: 1; }
   .post-nav-next { grid-column: 2; grid-row: 1; }
 }
+
+/* 목차 묶음 이름 옆 저술 연대 */
+.doc-tree-era { font-size: 12px; font-weight: 400; color: var(--mist); white-space: nowrap; }

@@ -2,12 +2,16 @@
 # name: 글 머리말의 categories와 똑같이 적는다.
 # label: 메뉴에 보일 묶음 이름.
 # prefix: 메뉴에서 각 글 제목 앞에서 뺄 말.
+# era: 목차에서 묶음 이름 옆에 보일 대략의 저술 연대.
 - name: 이그나티우스
   label: 이그나티우스의 일곱 편지
+  era: AD 110경
   prefix: "이그나티우스, "
 - name: 폴리카르포스
   label: 폴리카르포스의 서신과 순교
+  era: AD 110~156경
   prefix: "폴리카르포스, "
 - name: 유스티누스
   label: 유스티누스의 변증서
+  era: AD 150~160경
   prefix: "유스티누스, "
