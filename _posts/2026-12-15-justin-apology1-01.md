@@ -128,7 +128,7 @@ in_series: true
 
 [다음: 13~22장 →]({% post_url 2026-12-15-justin-apology1-02 %})
 
-[← 유스티누스의 변증서]({% post_url 2026-12-15-justin-introduction %})
+[← 이전: 유스티누스의 변증서]({% post_url 2026-12-15-justin-introduction %})
 
 ---
 
