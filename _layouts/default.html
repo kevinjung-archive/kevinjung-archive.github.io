@@ -76,10 +76,9 @@
         });
       });
     </script>
-    <!-- 목차의 페이지를 미리 받아 두어(크롬) 누르면 거의 바로 바뀌게 한다 -->
+    <!-- 목차 항목에 손가락이 닿는 순간 그 페이지를 받기 시작한다(크롬). 미리 여러 페이지를 받아 두지는 않는다 -->
     <script type="speculationrules">
-    {"prefetch": [{"where": {"selector_matches": ".doc-tree a"}, "eagerness": "eager"}],
-     "prerender": [{"where": {"selector_matches": ".doc-tree a"}, "eagerness": "moderate"}]}
+    {"prerender": [{"where": {"selector_matches": ".doc-tree a"}, "eagerness": "conservative"}]}
     </script>
     <script src="{{ '/assets/js/bibleref.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
     <script>
@@ -139,26 +138,7 @@
         var tree = document.querySelector('.doc-tree'), btn = document.querySelector('.toc-btn'),
             bd = document.querySelector('.toc-backdrop'), root = document.documentElement;
         if (!tree || !btn) return;
-        // 목차를 처음 열 때, 지금 글 가까이 있는 페이지 10개를 바로 미리 그려 둔다(크롬). 누르면 고르게 부드럽게 바뀐다
-        var warmed = false;
-        function warm() {
-          if (warmed || !HTMLScriptElement.supports || !HTMLScriptElement.supports('speculationrules')) return;
-          warmed = true;
-          var links = Array.prototype.slice.call(tree.querySelectorAll('a[href]')).filter(function (a) {
-            var u = new URL(a.href, location.href); return u.origin === location.origin && u.pathname !== location.pathname;
-          });
-          var cur = tree.querySelector('.doc-tree-posts li.current a, a.current'), ci = Math.max(0, Array.prototype.indexOf.call(tree.querySelectorAll('a[href]'), cur));
-          links.sort(function (a, b) {
-            var all = Array.prototype.indexOf.bind(tree.querySelectorAll('a[href]'));
-            return Math.abs(all(a) - ci) - Math.abs(all(b) - ci);
-          });
-          var urls = links.slice(0, 10).map(function (a) { return new URL(a.href, location.href).pathname; });
-          var sc = document.createElement('script'); sc.type = 'speculationrules';
-          sc.textContent = JSON.stringify({ prerender: [{ source: 'list', urls: urls, eagerness: 'immediate' }] });
-          document.body.appendChild(sc);
-        }
         function open() {
-          warm();
           root.classList.add('toc-open'); bd.hidden = false; btn.setAttribute('aria-expanded', 'true');
           var cur = tree.querySelector('.doc-tree-posts li.current, a.current');
           if (cur) tree.scrollTop = Math.max(0, cur.offsetTop - tree.clientHeight / 3);
