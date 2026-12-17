@@ -1,0 +1,22 @@
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {%- seo -%}
+  <link rel="stylesheet" href="{{ "/assets/main.css" | relative_url }}">
+  {%- feed_meta -%}
+  {%- if jekyll.environment == 'production' and site.google_analytics -%}
+    {%- include google-analytics.html -%}
+  {%- endif -%}
+  <!-- 페이지 전환 효과 사용 선언. 새 페이지가 처음 그려지기 전에 읽혀야 하므로 head에 둔다 -->
+  <style>@view-transition { navigation: auto; }</style>
+  <script>
+    // 목차에서 눌러 넘어온 페이지면 첫 화면부터 목차를 연 채로 그린다(이어서 목차가 버튼으로 접혀 들어간다)
+    try { if (sessionStorage.getItem('tocNav') !== null && window.matchMedia('(max-width: 800px)').matches)
+      document.documentElement.classList.add('toc-open', 'toc-arrive'); } catch (e) {}
+    // 페이지 전환 효과가 끝나는 때를 알기 위해 pagereveal을 일찍 받아 둔다
+    window.__reveal = new Promise(function (res) {
+      window.addEventListener('pagereveal', function (e) { res(e.viewTransition || null); }, { once: true });
+    });
+  </script>
+</head>

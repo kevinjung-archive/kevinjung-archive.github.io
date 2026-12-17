@@ -158,11 +158,36 @@
             if (!root.classList.contains('toc-open')) return;
             tree.querySelectorAll('a.going').forEach(function (x) { x.classList.remove('going'); });
             a.classList.add('going');
+            try { sessionStorage.setItem('tocNav', String(tree.scrollTop)); } catch (err) {}
           });
         });
+        // 목차에서 넘어온 페이지: 목차를 연 채 새 페이지가 나타나고 → 딤이 걷히고 → 목차가 작아지고 흐려지며 목차 버튼으로 접혀 들어간다
+        if (root.classList.contains('toc-arrive')) {
+          var st = 0; try { st = +sessionStorage.getItem('tocNav') || 0; sessionStorage.removeItem('tocNav'); } catch (err) {}
+          bd.hidden = false; btn.setAttribute('aria-expanded', 'true'); tree.scrollTop = st;
+          var started = false;
+          var start = function () {
+            if (started) return; started = true;
+            setTimeout(function () {
+              root.classList.add('toc-undim');
+              setTimeout(function () {
+                var r = tree.getBoundingClientRect(), b = btn.getBoundingClientRect();
+                tree.style.transformOrigin = (b.left + b.width / 2 - r.left) + 'px ' + (b.top + b.height / 2 - r.top) + 'px';
+                root.classList.add('toc-collapse');
+                setTimeout(function () {
+                  root.classList.remove('toc-open', 'toc-arrive', 'toc-undim', 'toc-collapse');
+                  tree.style.transformOrigin = ''; bd.hidden = true; btn.setAttribute('aria-expanded', 'false');
+                }, 520);
+              }, 220);
+            }, 80);
+          };
+          if (window.__reveal) window.__reveal.then(function (vt) { if (vt) vt.finished.then(start, start); else start(); });
+          setTimeout(start, 1200);   // pagereveal을 지원하지 않는 브라우저
+        }
         // 뒤로 가기로 이 페이지에 돌아왔을 때 목차가 열린 채 남아 있지 않게
         window.addEventListener('pageshow', function (e) {
-          if (e.persisted) { close(); tree.querySelectorAll('a.going').forEach(function (x) { x.classList.remove('going'); }); }
+          if (e.persisted) { close(); tree.querySelectorAll('a.going').forEach(function (x) { x.classList.remove('going'); });
+            try { sessionStorage.removeItem('tocNav'); } catch (err) {} }
         });
         document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
         window.addEventListener('resize', function () { if (window.innerWidth > 800) close(); });

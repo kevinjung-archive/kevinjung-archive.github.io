@@ -378,7 +378,6 @@ strong { font-weight: 600; }
 .doc-tree-era { font-size: 12px; font-weight: 400; color: var(--mist); white-space: nowrap; }
 
 /* 페이지 사이를 옮길 때 이전 화면과 새 화면이 부드럽게 겹쳐 바뀐다(크롬, iOS 18.2 이상 사파리) */
-@view-transition { navigation: auto; }
 ::view-transition-old(root) { animation: 280ms cubic-bezier(0.4, 0, 0.2, 1) both vt-out; }
 ::view-transition-new(root) { animation: 320ms cubic-bezier(0.2, 0, 0, 1) both vt-in; }
 @keyframes vt-out { to { opacity: 0; } }
@@ -388,3 +387,19 @@ strong { font-weight: 600; }
 }
 /* 목차에서 누른 항목: 새 페이지가 올 때까지 눌린 표시 */
 .doc-tree a.going { color: var(--ink); background: rgba(0,0,0,0.06); border-radius: 8px; }
+
+/* 목차에서 넘어올 때: 목차와 딤은 제자리에 둔 채 그 아래로 새 페이지가 나타나고,
+   딤이 걷힌 뒤 목차가 작아지고 흐려지며 왼쪽 아래 목차 버튼으로 접혀 들어간다 */
+@media (max-width: 800px) {
+  .toc-open .doc-tree { view-transition-name: toc-sheet; }
+  .toc-open .toc-backdrop { view-transition-name: toc-dim; }
+  .toc-arrive .toc-backdrop { transition: opacity 200ms ease; }
+  .toc-undim .toc-backdrop { opacity: 0; }
+  .toc-arrive .doc-tree { transition: transform 480ms cubic-bezier(0.5, 0, 0.2, 1), filter 480ms ease, opacity 360ms ease 140ms; }
+  .toc-collapse .doc-tree { transform: scale(0.12); filter: blur(12px); opacity: 0; }
+  .toc-collapse .toc-btn { visibility: visible; }
+}
+/* 목차와 딤은 전환 중에 겹쳐 바뀌지 않고 새 화면의 것을 그대로 보여 준다(반투명해지며 비치는 것 방지) */
+::view-transition-old(toc-sheet), ::view-transition-old(toc-dim) { display: none; }
+::view-transition-new(toc-sheet), ::view-transition-new(toc-dim) { animation: none; }
+::view-transition-group(toc-sheet), ::view-transition-group(toc-dim) { animation: none; }
