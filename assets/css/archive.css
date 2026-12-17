@@ -376,3 +376,15 @@ strong { font-weight: 600; }
 
 /* 목차 묶음 이름 옆 저술 연대 */
 .doc-tree-era { font-size: 12px; font-weight: 400; color: var(--mist); white-space: nowrap; }
+
+/* 페이지 사이를 옮길 때 이전 화면과 새 화면이 부드럽게 겹쳐 바뀐다(크롬, iOS 18.2 이상 사파리) */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: 280ms cubic-bezier(0.4, 0, 0.2, 1) both vt-out; }
+::view-transition-new(root) { animation: 320ms cubic-bezier(0.2, 0, 0, 1) both vt-in; }
+@keyframes vt-out { to { opacity: 0; } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(8px); } }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+}
+/* 목차에서 누른 항목: 새 페이지가 올 때까지 눌린 표시 */
+.doc-tree a.going { color: var(--ink); background: rgba(0,0,0,0.06); border-radius: 8px; }

@@ -76,6 +76,11 @@
         });
       });
     </script>
+    <!-- 목차의 페이지를 미리 받아 두어(크롬) 누르면 거의 바로 바뀌게 한다 -->
+    <script type="speculationrules">
+    {"prefetch": [{"where": {"selector_matches": ".doc-tree a"}, "eagerness": "eager"}],
+     "prerender": [{"where": {"selector_matches": ".doc-tree a"}, "eagerness": "moderate"}]}
+    </script>
     <script src="{{ '/assets/js/bibleref.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
     <script>
       (function () {
@@ -143,7 +148,22 @@
         btn.addEventListener('click', function () { root.classList.contains('toc-open') ? close() : open(); });
         bd.addEventListener('click', close);
         var c = tree.querySelector('.toc-close'); if (c) c.addEventListener('click', close);
-        tree.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', close); });
+        // 다른 페이지로 가는 항목을 누르면 목차를 닫지 않고 누른 표시만 한 채 이동한다.
+        // 새 페이지가 오면 페이지 전환 효과로 목차가 걷히며 새 페이지가 겹쳐 나타난다
+        tree.querySelectorAll('a').forEach(function (a) {
+          a.addEventListener('click', function (e) {
+            if (e.metaKey || e.ctrlKey || e.shiftKey || a.target === '_blank') return;
+            var u = new URL(a.href, location.href);
+            if (u.pathname === location.pathname) { close(); return; }
+            if (!root.classList.contains('toc-open')) return;
+            tree.querySelectorAll('a.going').forEach(function (x) { x.classList.remove('going'); });
+            a.classList.add('going');
+          });
+        });
+        // 뒤로 가기로 이 페이지에 돌아왔을 때 목차가 열린 채 남아 있지 않게
+        window.addEventListener('pageshow', function (e) {
+          if (e.persisted) { close(); tree.querySelectorAll('a.going').forEach(function (x) { x.classList.remove('going'); }); }
+        });
         document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
         window.addEventListener('resize', function () { if (window.innerWidth > 800) close(); });
       })();
