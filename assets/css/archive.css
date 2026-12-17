@@ -335,13 +335,15 @@ strong { font-weight: 600; }
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
   /* 아래로 스크롤하면 머리글과 아래 버튼들을 숨긴다. 위로 스크롤하거나 화면을 누르면 다시 나타난다 */
-  /* 아래 버튼은 제자리에서: 사라질 때 화면 바깥쪽 모서리로 커지며 흩어지고, 나타날 때 바깥에서 들어와 앉는다(아이폰 홈 화면식) */
-  .toc-btn { transform-origin: 100% 0; }
-  .fs-ctl { transform-origin: 0 0; }
+  /* 아래 버튼은 제자리에서: 사라질 때 화면 쪽으로 떠오르듯 커지며 흐려지고(왼쪽 버튼은 살짝 왼쪽, 오른쪽 버튼은 살짝 오른쪽으로),
+     나타날 때 그 허공에서 내려앉는다 */
+  .toc-btn, .fs-ctl { transform-origin: 50% 50%; }
   .fs-ctl, .toc-btn { transition: opacity 260ms ease, transform 420ms cubic-bezier(0.2, 0.9, 0.25, 1); }
   .fs-ctl { transition-delay: 40ms; }
   .ui-hidden .site-header { transform: translateY(-100%); }
-  .ui-hidden .fs-ctl, .ui-hidden .toc-btn { opacity: 0; transform: scale(1.45); pointer-events: none; }
+  .ui-hidden .fs-ctl, .ui-hidden .toc-btn { opacity: 0; pointer-events: none; }
+  .ui-hidden .toc-btn { transform: translateX(-6px) scale(1.3); }
+  .ui-hidden .fs-ctl { transform: translateX(6px) scale(1.3); }
 }
 
 /* 제목 위 '← 저자 소개 글' 링크 */
