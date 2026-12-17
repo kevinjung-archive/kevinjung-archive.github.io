@@ -393,7 +393,7 @@ strong { font-weight: 600; }
 @media (max-width: 800px) {
   .toc-open .doc-tree { view-transition-name: toc-sheet; }
   .toc-open .toc-backdrop { view-transition-name: toc-dim; }
-  .toc-arrive .toc-backdrop { transition: opacity 200ms ease; }
+  .toc-arrive .toc-backdrop { transition: opacity 1000ms ease; }
   .toc-undim .toc-backdrop { opacity: 0; }
   .toc-arrive .doc-tree { transition: transform 480ms cubic-bezier(0.5, 0, 0.2, 1), filter 480ms ease, opacity 360ms ease 140ms; }
   .toc-collapse .doc-tree { transform: scale(0.12); filter: blur(12px); opacity: 0; }
