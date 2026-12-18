@@ -91,6 +91,8 @@
           b.addEventListener('click', function () {
             i = Math.max(0, Math.min(steps.length - 1, i + parseInt(b.getAttribute('data-fs'), 10)));
             apply();
+            // 글자 크기가 바뀌면 문단이 다시 배치되며 화면이 움직인다. 그 움직임으로 버튼이 숨지 않게 잠시 붙잡아 둔다
+            window.__uiHoldUntil = Date.now() + 2500;
             try { localStorage.setItem('fs-step', i); } catch (e) {}
           });
         });
@@ -117,6 +119,7 @@
           var y = window.scrollY, d = y - lastY; lastY = y;
           top();
           if (!mq.matches) { show(); return; }
+          if (Date.now() < (window.__uiHoldUntil || 0)) { acc = 0; return; }   // 글자 크기를 바꾼 직후에는 숨기지 않는다
           if (y < 60 || y + window.innerHeight >= document.documentElement.scrollHeight - 40) { show(); acc = 0; return; }
           if ((d > 0) !== (acc > 0)) acc = 0;
           acc += d;
