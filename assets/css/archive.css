@@ -405,3 +405,11 @@ strong { font-weight: 600; }
 ::view-transition-old(toc-sheet), ::view-transition-old(toc-dim) { display: none; }
 ::view-transition-new(toc-sheet), ::view-transition-new(toc-dim) { animation: none; }
 ::view-transition-group(toc-sheet), ::view-transition-group(toc-dim) { animation: none; }
+
+/* 누를 때 표시: 브라우저가 덧그리는 사각형 터치 표시를 끄고, 버튼마다 둥근 모양 그대로 눌림 효과를 준다 */
+html { -webkit-tap-highlight-color: transparent; }
+.fs-ctl button { transition: transform 160ms ease, background-color 160ms ease; }
+.fs-ctl button:active { background: rgba(0,0,0,0.07); transform: scale(0.94); transition-duration: 80ms; }
+.toc-btn:active { transform: scale(0.92); filter: brightness(0.94); transition-duration: 80ms; }
+a { transition: opacity 120ms ease; }
+a:active { opacity: 0.55; }
