@@ -101,7 +101,7 @@ in_series: true
 
 그러나 앞서 말씀드린 대로, 이런 일을 한 것은 악한 귀신들입니다. 저희는 하나님 가까이에서 거룩하고 덕스럽게 사는 이들만이 불멸을 얻는다고 배웠고, 불의하게 살며 돌이키지 않는 이들은 영원한 불에서 벌을 받는다고 믿습니다.
 
-<figure class="portrait">
+<figure>
   <img src="{{ '/assets/images/antoninus-column-apotheosis.jpg' | relative_url }}" alt="날개 달린 인물이 황제 부부를 하늘로 들어 올리는 장면을 새긴 대리석 부조">
   <figcaption>안토니누스 피우스 기념 기둥의 받침돌 부조. 161년 그가 죽은 뒤 세운 것으로, 날개 달린 정령이 신이 된 황제와 황후 파우스티나를 하늘로 들어 올리고, 왼쪽에는 캄푸스 마르티우스의 정령이, 오른쪽에는 로마 여신이 앉아 있다. 21장에서 유스티누스가 말하는, 죽은 황제를 신으로 받드는 관습을 보여 준다. 로마 바티칸 박물관.
     <span class="credit">사진: Lalupa, <a href="https://commons.wikimedia.org/wiki/File:Musei_vaticani_-_base_colonna_antonina_01106.JPG">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ko">CC BY-SA 3.0</a></span>
