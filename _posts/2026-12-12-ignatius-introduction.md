@@ -26,7 +26,7 @@ summary: "2세기 초 안디옥의 감독 이그나티우스가 로마의 맹수
     <span class="credit">지도 바탕: Natural Earth(퍼블릭 도메인)</span>
   </figcaption>
 </figure>
-<figure class="wide map mobile-only">
+<figure class="wide map inset">
   <img src="{{ '/assets/images/ignatius-route-mobile-2.png' | relative_url }}" data-full="{{ '/assets/images/ignatius-route-mobile-2-hd.jpg' | relative_url }}" alt="서머나 주변 확대 지도. 에베소, 마그네시아, 트랄레스의 대표들이 서머나로 찾아왔다">
   <figcaption>서머나 주변 확대. 에베소·마그네시아·트랄레스 교회의 대표들이 서머나로 찾아와 이그나티우스를 만났다.</figcaption>
 </figure>
