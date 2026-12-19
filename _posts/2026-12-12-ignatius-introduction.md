@@ -19,8 +19,8 @@ summary: "2세기 초 안디옥의 감독 이그나티우스가 로마의 맹수
 
 <figure class="wide map">
   <picture>
-    <source media="(max-width: 800px)" srcset="{{ '/assets/images/ignatius-route-mobile-1.png' | relative_url }}">
-    <img src="{{ '/assets/images/ignatius-route-desktop.png' | relative_url }}" data-full="{{ '/assets/images/ignatius-route-desktop-hd.jpg' | relative_url }}" alt="안디옥에서 서머나와 드로아를 거쳐 로마로 가는 이그나티우스의 호송 경로 지도">
+    <source media="(max-width: 800px)" srcset="{{ '/assets/images/ignatius-route-mobile.gif' | relative_url }}">
+    <img src="{{ '/assets/images/ignatius-route-desktop.gif' | relative_url }}" data-full="{{ '/assets/images/ignatius-route-desktop.gif' | relative_url }}" alt="안디옥에서 서머나와 드로아를 거쳐 로마로 가는 이그나티우스의 호송 경로 지도">
   </picture>
   <figcaption>안디옥에서 로마까지의 호송 경로. 실선은 편지에서 확인되는 구간이고, 점선은 추정 경로다.
     <span class="credit">지도 바탕: Natural Earth(퍼블릭 도메인)</span>
