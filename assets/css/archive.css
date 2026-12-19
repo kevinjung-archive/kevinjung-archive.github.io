@@ -434,3 +434,5 @@ html { -webkit-tap-highlight-color: transparent; }
 .toc-btn:active { transform: scale(0.92); filter: brightness(0.94); transition-duration: 80ms; }
 a { transition: opacity 120ms ease; }
 a:active { opacity: 0.55; }
+
+.post-content p.verse { padding-left: 1.5em; line-height: 1.9; }   /* 시구 인용: 행을 나누고 들여 쓴다 */
