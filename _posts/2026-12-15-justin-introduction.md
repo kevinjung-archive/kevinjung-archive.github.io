@@ -18,8 +18,8 @@ summary: "2세기 중엽 로마의 기독교 철학자 유스티누스가 황제
 
 <figure class="wide map">
   <picture>
-    <source media="(max-width: 800px)" srcset="{{ '/assets/images/justin-places-mobile.gif' | relative_url }}">
-    <img src="{{ '/assets/images/justin-places-desktop.gif' | relative_url }}" data-full="{{ '/assets/images/justin-places-desktop.gif' | relative_url }}" alt="플라비아 네아폴리스에서 에베소를 거쳐 로마로 이어지는 유스티누스의 주요 활동지 지도">
+    <source media="(max-width: 800px)" srcset="{{ '/assets/images/justin-places-mobile.gif' | relative_url }}?v=20261219b">
+    <img src="{{ '/assets/images/justin-places-desktop.gif' | relative_url }}?v=20261219b" data-full="{{ '/assets/images/justin-places-desktop.gif' | relative_url }}?v=20261219b" alt="플라비아 네아폴리스에서 에베소를 거쳐 로마로 이어지는 유스티누스의 주요 활동지 지도">
   </picture>
   <figcaption>유스티누스의 주요 활동지. 에베소는 에우세비오스가 전하는 전승이어서, 이어지는 경로를 점선으로 표시했다.
     <span class="credit">지도 바탕: Natural Earth(퍼블릭 도메인)</span>
