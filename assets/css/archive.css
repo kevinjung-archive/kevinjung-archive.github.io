@@ -225,8 +225,8 @@ strong { font-weight: 600; }
 .map-replay svg { width: 18px; height: 18px; }
 .map-replay:active { background: rgba(232,232,237,0.85); }
 @keyframes map-replay-in { from { opacity: 0; } to { opacity: 1; } }
-@media (max-width: 800px) {   /* 아래쪽엔 설명 상자가 있어 오른쪽 위에 둔다 */
-  .map-replay { right: 8px; bottom: auto; top: 8px; height: 40px; padding: 0 15px 0 13px; font-size: 14px; gap: 6px; }
+@media (max-width: 800px) {   /* 버튼은 재생이 끝난 뒤에만 보이므로 마지막 장면의 설명 상자와만 겹치지 않으면 된다 */
+  .map-replay { right: 8px; bottom: 8px; height: 40px; padding: 0 15px 0 13px; font-size: 14px; gap: 6px; }
   .map-replay svg { width: 16px; height: 16px; }
 }
 .post-content figure.map.inset img { width: 100%; max-width: min(480px, 100%); }   /* 확대 지도는 데스크톱에서 폭을 줄여서 */
