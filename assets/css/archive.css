@@ -209,23 +209,25 @@ strong { font-weight: 600; }
 /* 지도처럼 화면 크기에 따라 바뀌는 그림 */
 .post-content figure.wide picture { display: block; }
 .post-content figure.map img { border: 1px solid #e8e8ed; }
-/* 모션 지도의 다시 보기 버튼: 지도 모서리와 같은 중심의 라운드(36px = 16px 여백 + 20px) */
+/* 모션 지도의 다시 보기 버튼: 지도 모서리(36px)와 같은 중심이 되도록 여백 13px + 반지름 23px */
 .post-content figure.motion picture { position: relative; }
+.post-content figure.motion img { box-sizing: border-box; width: 100%; }   /* 테두리까지 그림 폭 안에 넣어 좌우 여백을 맞춘다 */
 .map-replay {
-  position: absolute; right: 16px; bottom: 16px;
-  display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 16px 0 13px;
-  font: inherit; font-family: var(--font); font-size: 14px; font-weight: 600; line-height: 1; color: var(--ink);
-  background: rgba(255,255,255,0.85); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px);
-  border: 1px solid #d2d2d7; border-radius: 999px; box-shadow: 0 4px 16px rgba(0,0,0,0.08); cursor: pointer;
+  position: absolute; right: 13px; bottom: 13px;
+  display: inline-flex; align-items: center; gap: 7px; height: 46px; padding: 0 19px 0 16px;
+  font: inherit; font-family: var(--font); font-size: 15px; font-weight: 600; line-height: 1; color: var(--ink);
+  background: rgba(255,255,255,0.7); backdrop-filter: saturate(180%) blur(16px); -webkit-backdrop-filter: saturate(180%) blur(16px);
+  border: 1px solid rgba(0,0,0,0.1); border-radius: 999px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.14), 0 1px 3px rgba(0,0,0,0.08); cursor: pointer;
   animation: map-replay-in .3s ease;
 }
 .map-replay[hidden] { display: none; }
-.map-replay svg { width: 16px; height: 16px; }
-.map-replay:active { background: #e8e8ed; }
-@keyframes map-replay-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
-@media (max-width: 800px) {   /* 24px = 8px 여백 + 16px. 아래쪽엔 설명 상자가 있어 오른쪽 위에 둔다 */
-  .map-replay { right: 8px; bottom: auto; top: 8px; height: 32px; padding: 0 12px 0 10px; font-size: 13px; gap: 5px; }
-  .map-replay svg { width: 14px; height: 14px; }
+.map-replay svg { width: 18px; height: 18px; }
+.map-replay:active { background: rgba(232,232,237,0.85); }
+@keyframes map-replay-in { from { opacity: 0; } to { opacity: 1; } }
+@media (max-width: 800px) {   /* 아래쪽엔 설명 상자가 있어 오른쪽 위에 둔다 */
+  .map-replay { right: 8px; bottom: auto; top: 8px; height: 40px; padding: 0 15px 0 13px; font-size: 14px; gap: 6px; }
+  .map-replay svg { width: 16px; height: 16px; }
 }
 .post-content figure.map.inset img { width: 100%; max-width: min(480px, 100%); }   /* 확대 지도는 데스크톱에서 폭을 줄여서 */
 
