@@ -26,7 +26,7 @@ summary: "AD 177년 무렵 기독교 철학자 아테나고라스가 마르쿠�
 **연대 추정.** 헌사는 마르쿠스 아우렐리우스와 그 아들 콤모두스를 함께 다스리는 황제로 부른다. 콤모두스는 AD 176년 11월에 '임페라토르' 칭호를 받았다. 이어 AD 177년 상반기에 아버지와 같은 '아우구스투스' 칭호를 받아 공동 황제가 되었다. 마르쿠스는 AD 180년 3월에 죽었다. 따라서 이 글은 AD 176년 말에서 180년 사이에 쓰였다.
 
 <figure class="portrait">
-  <img src="{{ '/assets/images/marcus-aurelius-istanbul.jpg' | relative_url }}" alt="마르쿠스 아우렐리우스의 대리석 흉상">
+  <img src="{{ '/assets/images/marcus-aurelius-istanbul.jpg' | relative_url }}?v=20261219b" alt="마르쿠스 아우렐리우스의 대리석 흉상">
   <figcaption>마르쿠스 아우렐리우스(재위 AD 161~180)의 대리석 흉상. 재위 중에 만들어졌고, 오늘날 튀르키예의 빌레지크주에서 발견되었다. 이스탄불 고고학 박물관 소장.
     <span class="credit">사진: Eric Gaba, <a href="https://commons.wikimedia.org/wiki/File:Marcus_Aurelius_bust_Istanbul_Archaeological_Museum_-_inv._5129_T.jpg">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></span>
   </figcaption>
