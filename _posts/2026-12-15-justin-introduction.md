@@ -16,10 +16,10 @@ summary: "2세기 중엽 로마의 기독교 철학자 유스티누스가 황제
 
 **순교.** 유스티누스는 AD 165년 무렵, 로마 시장(praefectus urbi) 유니우스 루스티쿠스 앞에서 제자 여섯 명과 함께 재판을 받고 참수되었다. 그 재판 기록이 「유스티누스와 동료들의 순교록」으로 전한다. 그래서 그는 후대에 '순교자 유스티누스'(Justinus Martyr)라고 불리게 되었다. 그가 변증서에서 황제에게 호소한 것이 바로 이런 재판, 곧 그리스도인이라는 이름만으로 사형을 선고하는 재판이었다.
 
-<figure class="wide map">
-  <picture>
-    <source media="(max-width: 800px)" srcset="{{ '/assets/images/justin-places-mobile.gif' | relative_url }}?v=20261219b">
-    <img src="{{ '/assets/images/justin-places-desktop.gif' | relative_url }}?v=20261219b" data-full="{{ '/assets/images/justin-places-desktop.gif' | relative_url }}?v=20261219b" alt="플라비아 네아폴리스에서 에베소를 거쳐 로마로 이어지는 유스티누스의 주요 활동지 지도">
+<figure class="wide map motion">
+  <picture data-gif="{{ '/assets/images/justin-places-desktop.gif' | relative_url }}?v=20261219c" data-gif-mobile="{{ '/assets/images/justin-places-mobile.gif' | relative_url }}?v=20261219c" data-ms="11020">
+    <source media="(max-width: 800px)" srcset="{{ '/assets/images/justin-places-mobile.png' | relative_url }}?v=20261219c">
+    <img src="{{ '/assets/images/justin-places-desktop.png' | relative_url }}?v=20261219c" data-full="{{ '/assets/images/justin-places-desktop.png' | relative_url }}?v=20261219c" alt="플라비아 네아폴리스에서 에베소를 거쳐 로마로 이어지는 유스티누스의 주요 활동지 지도">
   </picture>
   <figcaption>유스티누스의 주요 활동지. 에베소는 에우세비오스가 전하는 전승이어서, 이어지는 경로를 점선으로 표시했다.
     <span class="credit">지도 바탕: Natural Earth(퍼블릭 도메인)</span>

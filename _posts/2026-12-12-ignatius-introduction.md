@@ -17,10 +17,10 @@ summary: "2세기 초 안디옥의 감독 이그나티우스가 로마의 맹수
 
 **체포와 호송.** 트라야누스 황제(재위 AD 98~117) 치세에 그는 체포되어 로마에서 맹수형을 받게 되었다. 체포된 경위는 알려져 있지 않다. 그는 군인 열 명에게 묶인 채 소아시아를 거쳐 육로로 로마에 끌려갔다(「로마인에게」 5장 1절). 도중에 필라델피아를 지나 서머나에 머물렀고, 다시 드로아로 가서 배를 타고 마케도니아의 네압볼리로 건너간 뒤 빌립보를 거쳐 로마로 향했다. 지나는 곳마다 교회들이 사람을 보내 그를 맞고 배웅했다(「로마인에게」 9장 3절). 그는 로마에서 순교한 것으로 전해지지만, 순교의 경위를 전하는 믿을 만한 기록은 없다.
 
-<figure class="wide map">
-  <picture>
-    <source media="(max-width: 800px)" srcset="{{ '/assets/images/ignatius-route-mobile.gif' | relative_url }}?v=20261219b">
-    <img src="{{ '/assets/images/ignatius-route-desktop.gif' | relative_url }}?v=20261219b" data-full="{{ '/assets/images/ignatius-route-desktop.gif' | relative_url }}?v=20261219b" alt="안디옥에서 서머나와 드로아를 거쳐 로마로 가는 이그나티우스의 호송 경로 지도">
+<figure class="wide map motion">
+  <picture data-gif="{{ '/assets/images/ignatius-route-desktop.gif' | relative_url }}?v=20261219c" data-gif-mobile="{{ '/assets/images/ignatius-route-mobile.gif' | relative_url }}?v=20261219c" data-ms="28380">
+    <source media="(max-width: 800px)" srcset="{{ '/assets/images/ignatius-route-mobile.png' | relative_url }}?v=20261219c">
+    <img src="{{ '/assets/images/ignatius-route-desktop.png' | relative_url }}?v=20261219c" data-full="{{ '/assets/images/ignatius-route-desktop.png' | relative_url }}?v=20261219c" alt="안디옥에서 서머나와 드로아를 거쳐 로마로 가는 이그나티우스의 호송 경로 지도">
   </picture>
   <figcaption>안디옥에서 로마까지의 호송 경로. 실선은 편지에서 확인되는 구간이고, 점선은 추정 경로다.
     <span class="credit">지도 바탕: Natural Earth(퍼블릭 도메인)</span>
