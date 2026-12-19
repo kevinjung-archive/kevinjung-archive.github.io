@@ -209,7 +209,7 @@ strong { font-weight: 600; }
 /* 지도처럼 화면 크기에 따라 바뀌는 그림 */
 .post-content figure.wide picture { display: block; }
 .post-content figure.map img { border: 1px solid #e8e8ed; }
-.post-content figure.map.inset img { max-width: 480px; }   /* 확대 지도는 데스크톱에서 폭을 줄여서 */
+.post-content figure.map.inset img { width: 100%; max-width: min(480px, 100%); }   /* 확대 지도는 데스크톱에서 폭을 줄여서 */
 
 /* 글자 크기 조절 버튼 */
 .fs-ctl {
