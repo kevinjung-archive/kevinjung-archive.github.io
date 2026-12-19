@@ -11,8 +11,8 @@ summary: "AD 177년 무렵 기독교 철학자 아테나고라스가 마르쿠�
 
 <figure class="wide map">
   <picture>
-    <source media="(max-width: 800px)" srcset="{{ '/assets/images/athenagoras-places-mobile.png' | relative_url }}">
-    <img src="{{ '/assets/images/athenagoras-places-desktop.png' | relative_url }}" data-full="{{ '/assets/images/athenagoras-places-desktop.png' | relative_url }}" alt="리옹·비엔, 로마, 아테네·엘레우시스를 표시한 지도">
+    <source media="(max-width: 800px)" srcset="{{ '/assets/images/athenagoras-places-mobile.png' | relative_url }}?v=20261219b">
+    <img src="{{ '/assets/images/athenagoras-places-desktop.png' | relative_url }}?v=20261219b" data-full="{{ '/assets/images/athenagoras-places-desktop.png' | relative_url }}?v=20261219b" alt="리옹·비엔, 로마, 아테네·엘레우시스를 표시한 지도">
   </picture>
   <figcaption>「그리스도인을 위한 탄원」과 관련된 곳.
     <span class="credit">지도 바탕: Natural Earth(퍼블릭 도메인)</span>
