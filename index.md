@@ -5,7 +5,7 @@ description: "초대 교회의 순교자들과 교부들이 남긴 글을 원문
 ---
 
 <div class="home">
-  <p class="home-lead">초대 교부들의 편지와 순교 기록을 원문에서 한국어로 옮겼습니다. 순교자들이 직접 남긴 글들은 지금도 우리 영혼에 울림을 줍니다. <a href="{{ '/about/' | relative_url }}">아카이빙을 시작하게 된 계기</a></p>
+  <p class="home-lead">초대 교회의 순교자들과 교부들이 남긴 글을 원문에서 국문으로 번역하고 모았습니다. 순교자들과 목격자들의 기록은 저와 같은 현대의 성도들에게 깊은 울림을 남깁니다. <a href="{{ '/about/' | relative_url }}">아카이빙을 시작하게 된 계기</a></p>
   <h2 class="post-list-heading">문헌</h2>
   <ul class="post-list">
     {% for post in site.posts %}
