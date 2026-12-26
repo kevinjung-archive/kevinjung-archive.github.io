@@ -19,8 +19,12 @@ plugins:
   - jekyll-sitemap
 
 defaults:
-  # 구글 소유 확인 파일은 목록에서 뺀다
+  # 구글·네이버 소유 확인 파일은 목록에서 뺀다
   - scope:
       path: "google2de8ed5adf397bf0.html"
+    values:
+      sitemap: false
+  - scope:
+      path: "naver78ac81d82974565528b98c4ec50f6799.html"
     values:
       sitemap: false
