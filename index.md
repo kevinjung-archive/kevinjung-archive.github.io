@@ -1,5 +1,6 @@
 ---
 layout: default
+description: "이그나티우스의 편지, 폴리카르포스의 순교 기록, 유스티누스와 아테나고라스의 변증서를 원문에서 한국어로 옮겼습니다. 배경 설명과 지도, 그림을 함께 실었습니다."
 ---
 
 <div class="home">
@@ -11,7 +12,7 @@ layout: default
       <li>
         <span class="post-meta">{{ post.date | date: "%Y-%m-%d" }}</span>
         <h3><a class="post-link" href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>
-        {% if post.summary %}<p>{{ post.summary }}</p>{% else %}{{ post.excerpt }}{% endif %}
+        {% if post.summary %}<p>{{ post.summary }}</p>{% else %}<div data-nosnippet>{{ post.excerpt }}</div>{% endif %}
         {% assign cat = post.categories | first %}
         {% assign author = site.data.authors | where: "name", cat | first %}
         {% if author and site.categories[cat] %}
