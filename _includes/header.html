@@ -17,6 +17,8 @@
   {%- endif -%}
 {%- elsif page.url != "/" -%}
   {%- assign back_url = "/" -%}{%- assign back_label = "처음" -%}
+{%- else -%}
+  {%- assign short = site.title -%}
 {%- endif -%}
 <header class="site-header" role="banner">
   <div class="wrapper">
